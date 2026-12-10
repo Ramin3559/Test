@@ -4,7 +4,9 @@ Usta, briqada və tikinti şirkəti üçün vahid iş, resurs və maliyyə platf
 
 **Tam ilkin texniki tapşırıq**
 
-Versiya 1.0 · 10 dekabr 2026
+Versiya 1.1 · 10 dekabr 2026
+
+Addım-addım yazı planı Excel faylındadır: `docs/MasterPro_Texniki_Tapsiriq.xlsx`. Əvvəl standart paket, sonra bir usta, sonra işçi və komanda, sonra genişlənmə və tam versiya.
 
 Layihənin məqsədi: fərdi ustanın işlərini qeyd etdiyi proqramdan başlayıb, ustanın, briqadanın və gələcəkdə tikinti şirkətinin bütün fəaliyyətini bir platformadan idarə etmək. İstifadəçi böyüdükcə imkanlar genişlənir. Ayrı-ayrı proqramlar yazılmır.
 
@@ -227,9 +229,19 @@ Maaş layihələrə bölünür:
 
 ### 7.3. Davamiyyət
 
-Statuslar: gəldi, gəlmədi, icazəli, xəstə, bayram, iş günü deyil.
+Hər gün aktiv işçilərin siyahısı açılır. Gün yekunu dörd rəqəmdir və sətirlərdən sayılır: siyahıdakı işçi sayı, gəldi, gəlmədi, qismən. Rəqəm əl ilə yazılmır.
 
-Gündəlik və saatlıq tarif yalnız «gəldi» günlərinə və təsdiqlənmiş saata hesablanır. İcazəli, xəstə və bayram gününün ödənilib-ödənilməyəcəyi şirkət sazlamasıdır və kartada açıq görünür. Susmaya görə ödənilmir.
+| Status | Qayda |
+| --- | --- |
+| Gəldi | Tam gün. Günlük tarif tam hesablanır. |
+| Gəlmədi | Tarif hesablanmır. Qısa səbəb könüllüdür. |
+| Qismən | İşi olub, günün bir hissəsində çıxıb və ya gec gəlib. Giriş saatı, çıxış saatı və qısa səbəb məcburidir. |
+| İcazəli | Əvvəlcədən icazə. Susmaya görə ödənilmir. |
+| Xəstə | Susmaya görə ödənilmir. Ödəniş yalnız sazlamada açıq yazılanda hesablanır. |
+
+Qismən günün məbləği: iş saatı / 8 × günlük tarif. 8 rəqəmi sazlamadır. Saat və ya səbəb boşdursa sətir saxlanmır.
+
+Bir işçi üçün eyni gündə bir sətir olur. Hər aktiv işçinin sətri dolmadan gün bağlanmır. Bağlı günün sətri silinmir. Gəlməyən və qismən çıxan adam gün yekununda ayrı görünür ki, usta həmin gün neçə nəfər olduğunu bilsin.
 
 ### 7.4. Avans
 
@@ -253,8 +265,9 @@ Dövr açılır, sistem hesablayır, məsul şəxs yoxlayır, təsdiqləyir, öd
 - Ad, kateqoriya (alət, avadanlıq, geyim, fərdi mühafizə vasitəsi), inventar nömrəsi, marka, model.
 - Alış tarixi, alış qiyməti, satıcı, zəmanət bitmə tarixi.
 - Ölçü və ya xüsusiyyət, foto, qeyd.
-- Cari yer: anbar, işçi, briqada və ya layihə.
-- Vəziyyət: yararlı, zədəlidir, təmirdədir, itib, silinib.
+- Cari yer: anbar, layihə (iş), işçi və ya komanda. Eyni ədəd eyni anda iki yerdə olmur.
+- Vəziyyət bir qiymətdir: işlək, təmirdə, yararsız, itib.
+- Model üzrə yekun: neçə dəfə alınıb, neçə ədəd alınıb, neçəsi işləkdir, neçəsi təmirdədir, neçəsi yararsızdır, neçəsi itib. İşlək sayı anbarda, işdə, işçidə və komandada olan işlək ədədlərin cəmidir.
 
 ### 8.2. Qaytarılan və sərf olunan
 
@@ -273,12 +286,15 @@ Dövr açılır, sistem hesablayır, məsul şəxs yoxlayır, təsdiqləyir, öd
 - Qaytarma tarixi verilmə tarixindən əvvəl ola bilməz.
 - Eyni qaytarılan əşya eyni anda iki nəfərdə ola bilməz.
 
-### 8.4. Zədə, itki, təmir, icarə
+### 8.4. Təmir, yararsız, itki və xarab olma
 
-- Zədə və itki aktı: tarix, səbəb, məsul işçi, bərpa və ya silinmə qərarı.
-- Təmir xərci layihəyə və ya şirkətə yazılır. Təmir müddətində status «təmirdədir» olur, başqasına verilmir.
+- Alış dəfəsi alış sənədlərinin sayıdır. Alış ədədi miqdarların cəmidir. İki dəfə, cəmi beş ədəd alınıbsa yekun 2 və 5 göstərir.
+- Təmir: tarix, xərc və qısa səbəb məcburidir. Nəticə təmirdədir, işlək qayıtdı və ya yararsız oldu. Təmirdə olan ədəd başqasına verilmir.
+- Yararsız: tarix və qısa səbəb məcburidir. İşə verilmir. İşlək sayı azalır, yararsız sayı artır.
+- Xarab olma və itki: tarix, qısa səbəb, və iş, işçi və ya komandadan ən azı biri. Səbəb bir-iki cümlədir, məsələn kabel qırıldı və ya obyektdə qaldı. Boş səbəblə hadisə saxlanmır.
+- Hadisədən sonra vəziyyət yenilənir. Xərc bir dəfə yazılır. Alış məbləği həmin anda ikinci dəfə layihəyə düşmür.
+- İşçidən tutulan ödəniş itki xərcini azaldır. İkinci gəlir yazılmır.
 - İcarə: başlanğıc, bitmə, günlük və ya aylıq haqq, aid layihə. İcarə haqqı xərcdir.
-- İtki xərcə yazıla bilər. İşçidən tutulan ödəniş həmin xərci azaldır, ikinci gəlir kimi də, ikinci xərc kimi də yazılmır.
 - Alış qiyməti yüksək olan əşya şirkət sazlamasındakı həddən yuxarıdırsa aktiv sayılır. Aktivin işçiyə verilməsi xərc deyil. Bu hədd Business mərhələsində amortizasiya üçün istifadə olunacaq. Kiçik alət alışda xərc və ya anbar ehtiyatı kimi, sazlamaya görə yazılır.
 
 ---
@@ -562,16 +578,15 @@ Birinci mərhələdə fiziki cədvəl kimi açılan nüvə: Tenant, User, Role, 
 
 ## 20. Mərhələli inkişaf və MVP
 
-| Mərhələ | Nəticə |
+| Addım | Nəticə |
 | --- | --- |
-| 0. Tələb | Bu sənədin təsdiqi, açıq qərarların bağlanması, əsas ekran eskizləri. |
-| 1. Fərdi usta | Hesab, paket, ərazi, usta profili, müştəri, layihə, gündəlik iş, sadə xərc və gəlir, Usta Pro-da smeta və layihə mənfəəti. |
-| 2. Briqada | İşçi, briqada, davamiyyət, dörd maaş modeli, avans, alət, geyim, təhvil-təslim, material anbarının tam çıxışı. |
-| 3. Alış | Mağaza, filial, qiymət və stok tarixi, «Axtarıram», müqayisə, təklif, alınanı inventara salmaq. |
-| 4. AI və bazar | AI məsləhətçi, müştərinin iş sifarişi, reklam və sponsorlu yer. |
-| 5. Şirkət | Çoxlu layihə və komanda, təsdiq axını, ümumi xərclər, geniş idarəetmə hesabatı. |
+| 1. Standart | Qeydiyyat, giriş, layihə, gündəlik iş, xərc, daxilolma və layihə qalığı. |
+| 2. Bir usta | Müştəri, smeta, alət alış-təmir-yararsız yekunu, material anbarı. |
+| 3. İşçi və komanda | Günlük say, qismən gün və qısa səbəb, alətin işdə, işçidə və ya komandada itkisi və xarab olması, maaş, avans. |
+| 4. Genişlənmə | İkinci usta hesabı və ya eyni şirkətdə ikinci istifadəçi. Köhnə məlumat qalır. |
+| 5. Tam versiya | Mağaza, Axtarıram, AI, müştəri sifarişi, şirkət hesabatı. |
 
-Birinci işlək versiyanın tərkibi yalnız 1-ci mərhələdir. Briqada ekranı, mağaza və AI həmin versiyada açılmır. Onların bağlanacağı açarlar — hesab, layihə, kataloq, ərazi, audit, pul — 1-ci mərhələdə mövcud olur.
+Yazı sırası və qəbul yoxlamaları Excel planındadır. Birinci işlək versiya yalnız Addım 1-dir. Alət cədvəlində işçi və komanda sütunları Addım 2-də boş saxlanır, Addım 3-də doldurulur. Cədvəl yenidən yazılmır. Hesab, layihə, kataloq və pul Addım 1-də açılır.
 
 ---
 
