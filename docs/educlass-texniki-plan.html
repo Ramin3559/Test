@@ -198,6 +198,8 @@
     border-radius: 8px;
   }
   .shot figcaption { margin-top: 4px; font-size: 10pt; }
+  .pair { display: flex; gap: 12px; margin: 8px 0 14px; }
+  .pair .shot { flex: 1; margin: 0; }
   .board {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -354,6 +356,7 @@
     <tr><td>KSQ</td><td>Kiçik summativdən sonra şagird, valideyn və müəllimə qısa xülasə düşür. Rəsmi qiyməti müəllim yazır.</td></tr>
     <tr><td>Sınaq mühiti</td><td>Real kartdan ayrı sandbox. Sınaq rəsmi tapşırığı bağlamır və FİN qeydini dəyişmir.</td></tr>
     <tr><td>Ekran</td><td>1–4, 5–8 və 9–11 üçün ayrı qabıq. Müəllimin ekranı və öz iş masası ayrıdır.</td></tr>
+    <tr><td>Telefon və kompüter</td><td>Eyni səhifə, eyni düymə adları. Ayrıca proqram yoxdur, brauzerdə açılır. Kompüterdə menyu üstdə və ya solda, məzmun yan-yanadır. Telefonda menyu altdadır, səhifə alt-alta yığılır.</td></tr>
     <tr><td>Oyunlar</td><td>Hazır öyrədici oyunlar və müəllimin sinfə açdığı qrup oyunları. Oyun ev tapşırığını təkbaşına bağlamır.</td></tr>
   </tbody>
 </table>
@@ -575,6 +578,11 @@
 </table>
 <p>Dil seçimi hər qabıqda eyni yerdə qalır. Şagird sinfi dəyişəndə qabıq kartın yeni sinfinə keçir, köhnə işlər kartda qalır.</p>
 
+<h3>Telefon və kompüter</h3>
+<p>Eyni kart hər iki tərəfdə açılır. Ayrıca proqram yükləmək lazım deyil. Şagird, valideyn və müəllim brauzerdən girir. Düymə adları və növbəti səhifə dəyişmir.</p>
+<p>Kompüterdə menyu üstdə və ya solda durur. İzahda şəkil və sual yan-yanadır. Müəllimin siyahısı solda açıq qalır.</p>
+<p>Telefonda həmin səhifə alt-alta yığılır. Menyu altdadır. İzahda əvvəl şəkil, sonra sual gəlir. Dəftər şəkli telefonun kamerasından göndərilir. Müəllim masasında sol siyahı üst zolağa keçir, kartlar alt-alta durur. PDF yükləmək və yazını qəbul etmək hər iki tərəfdə var.</p>
+
 <h3>Hazır oyunlar</h3>
 <p>Sistemdə öyrədici oyunlar hazır durur. Hər oyun fənnə və mövzuya bağlıdır. İndiki testdəki cizgi oyunları və öyrədici oyunlar bu xəttin başlanğıcıdır.</p>
 <p>Şagird mövzunu işləyəndə həmin mövzunun oyunu təklif olunur. Oyun repetitorun yerini tutmur. Nəticə profilə yazılır: oyun bitib, hansı sual çətin olub. Oyun təkbaşına ev tapşırığını və KSQ-ni bağlamır.</p>
@@ -597,7 +605,7 @@
 
 <h2>18. Səhifələr və ekranlar</h2>
 <p>Bu bölmə komanda ilə səhifə-səhifə gəzmək üçündür. Görüntülər təxminidir. Rəng və şəkil sonra dəqiqləşir. Adlar təklifdir, komanda dəyişə bilər.</p>
-<p>Hər rolun öz qabığı var. Üst zolaqda EduClass, dil və çıxış durur. Şagird 1–4-cü sinifdə altdan böyük düymələrlə gedir. 5–11-ci sinifdə düymələr üstdədir. Valideyn və müəllim ayrı menyu görür.</p>
+<p>Hər rolun öz qabığı var. Üst zolaqda EduClass, dil və çıxış durur. Şagird 1–4-cü sinifdə altdan böyük düymələrlə gedir. 5–11-ci sinifdə kompüterdə düymələr üstdə, telefonda altda durur. Valideyn və müəllim ayrı menyu görür. Aşağıdakı geniş şəkillər kompüter görüntüsüdür. Telefon görüntüsü onların ardınca gəlir.</p>
 
 <h3>Menyular</h3>
 <table>
@@ -679,6 +687,17 @@
 <figure class="shot"><img src="ekranlar/10-valideyn.png" alt="Valideyn"><figcaption><b>Valideyn.</b> Açıq iş və sabahın nəticəsi. Yazını təsdiqlə uşağın yerinə həll etmir.</figcaption></figure>
 <figure class="shot"><img src="ekranlar/11-muellim.png" alt="Müəllim masası"><figcaption><b>Müəllim masası.</b> Yalnız öz sinfi və fənni. Dərs, yazı və qrup oyunu.</figcaption></figure>
 <figure class="shot"><img src="ekranlar/12-sinaq.png" alt="Sınaq"><figcaption><b>Sınaq.</b> Real kart deyil. Dərsə keçir və ya sınaqda saxla. FİN qeydi dəyişmir.</figcaption></figure>
+
+<h3>Telefonda eyni səhifə</h3>
+<p>Düymə adları kompüterdəki ilə eynidir. Səhifə daralır və alt-alta yığılır.</p>
+<div class="pair">
+  <figure class="shot"><img src="ekranlar/p-giris.png" alt="Telefonda giriş"><figcaption><b>Giriş.</b> Dil, FİN, Daxil ol. Barmaqla rahat düymə.</figcaption></figure>
+  <figure class="shot"><img src="ekranlar/p-bugun.png" alt="Telefonda bu gün"><figcaption><b>Bu gün.</b> Kartlar alt-alta. Menyu ekranın altında.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure class="shot"><img src="ekranlar/p-izah.png" alt="Telefonda izah"><figcaption><b>İzah.</b> Əvvəl şəkil, sonra sual. Yoxla və Başa düşmədim yan-yana qalır.</figcaption></figure>
+  <figure class="shot"><img src="ekranlar/p-muellim.png" alt="Telefonda müəllim"><figcaption><b>Müəllim.</b> Sol siyahı üstə keçir. PDF və yazı qəbulu burada da var.</figcaption></figure>
+</div>
 
 <h2>19. Komandanın müzakirəsinə qalanlar</h2>
 <p>Qayda və səhifə xəritəsi bu sənəddə təklif olunub. Aşağıdakılar növbəti müzakirədə dəqiqləşir.</p>
