@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>EduClass — Ekran bələdçisi</title>
+<style>
+  @font-face {
+    font-family: "Noto Sans";
+    src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Sans";
+    src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @page {
+    size: A4;
+    margin: 12mm 14mm 14mm;
+    @bottom-left {
+      content: "EduClass · Ekran bələdçisi · görüş slaydları";
+      font-family: "Noto Sans", sans-serif;
+      font-size: 9px;
+      color: #6b7289;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: "Noto Sans", sans-serif;
+      font-size: 9px;
+      color: #6b7289;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    color: #1c2340;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .cover {
+    height: 297mm;
+    padding: 28mm 18mm 16mm;
+    background: #1c2340;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    break-after: page;
+  }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: #6d5bd0; display: grid; place-items: center; font-weight: 700;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16pt; }
+  .cover h1 { font-size: 36pt; line-height: 1.05; letter-spacing: -0.03em; margin: 28mm 0 8px; max-width: 150mm; }
+  .cover p { color: #c9d0e4; max-width: 150mm; margin: 0 0 8px; }
+  .steps { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .steps span {
+    background: #2a3358; border-radius: 999px; padding: 6px 12px; font-size: 10pt; font-weight: 700;
+  }
+  .slide { break-after: page; }
+  .kicker {
+    font-size: 9pt; font-weight: 700; letter-spacing: 0.08em;
+    color: #5936be; margin: 0 0 2px;
+  }
+  h2 { font-size: 20pt; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 8px; color: #3d4a68; font-size: 11pt; }
+  .row { display: flex; gap: 18px; margin: 0 0 8px; }
+  .row div { flex: 1; }
+  .label {
+    display: block; font-size: 8pt; font-weight: 700; letter-spacing: 0.07em;
+    color: #5936be; margin-bottom: 2px;
+  }
+  .row p { margin: 0; font-size: 10.5pt; }
+  img.screen {
+    width: 100%;
+    border: 1px solid #d5dced;
+    border-radius: 10px;
+  }
+  .cap { margin: 8px 0 0; font-size: 10.5pt; }
+  .cap b { color: #2a2168; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="brand"><div class="logo">EC</div> EduClass</div>
+  <h1>Ekran bələdçisi</h1>
+  <p>Görüş üçün slaydlar. Hər səhifə bir ekrandır. Ortadakı şəkil həmin ekranın özüdür. Üstdə və altdakı sözlər kiçikdir: ekranda nə var, düymə hara aparır.</p>
+  <p>Şəkillər yekun dizayn deyil. Komanda adları və düzülüşü bu görüntünün üstündə dəyişə bilər. Qaydalar texniki planda qalır.</p>
+  <div class="steps">
+    <span>1 Giriş</span>
+    <span>2 Qeydiyyat</span>
+    <span>3 Bu gün</span>
+    <span>4 Dərslər</span>
+    <span>5 Suallar</span>
+    <span>6 İzah</span>
+    <span>7 İmtahanlar</span>
+    <span>8 Oyunlar</span>
+    <span>9 Valideyn</span>
+    <span>10 Müəllim</span>
+    <span>11 Sınaq</span>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">HAMI · İLK SƏHİFƏ</p>
+  <h2>Giriş</h2>
+  <p class="lead">Şagird, valideyn və müəllim eyni qapıdan girir. Dil ayrıca seçilir.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Azərbaycan, rus, ingilis. FİN sahəsi. Daxil ol və Qeydiyyat.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Daxil ol kartı açır. Kart yoxdursa Qeydiyyat səhifəsi açılır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/01-giris.png" alt="Giriş ekranı">
+  <p class="cap"><b>Növbəti.</b> Kart varsa şagird Bu günə, valideyn Uşaqlara, müəllim Masaya düşür.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">HAMI · KART YOXDURSA</p>
+  <h2>Qeydiyyat</h2>
+  <p class="lead">Üç yol var. Şagird kartı FİN ilə açılır və 1-ci sinifdən 11-ci sinfə qədər eyni qalır.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Şagird, Valideyn, Müəllim. FİN, ad, məktəb və sinif. Məktəb sahəsi əl ilə doldurulur və “nazirlikdən gözlənilir”.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Kartı aç. Eyni FİN ikinci kart yaratmır. Ana və ata eyni karta bağlanır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/02-qeydiyyat.png" alt="Qeydiyyat ekranı">
+  <p class="cap"><b>Növbəti.</b> Şagird Bu günə, valideyn Uşaqlara, müəllim Masaya düşür.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD · 1–4</p>
+  <h2>Bu gün</h2>
+  <p class="lead">Kiçik sinifdə yazı azdır. Virtual bələdçi salamlayır. Düymələr altdadır.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Bu günün ev tapşırığı və sabahın dərsi. Status görünür: edilməyib, hazır deyil.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Bu gün · Öyrən · Sual · Oyun. Başla tapşırığa aparır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/03-bugun-kicik.png" alt="Kiçik sinif bu gün ekranı">
+  <p class="cap"><b>Növbəti.</b> Ev tapşırığı tapşırığa, Sual izaha, Oyun hazır oyuna gedir.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD · 5–11</p>
+  <h2>Bu gün</h2>
+  <p class="lead">Sıra tövsiyədir. Şagird istədiyi fənndən də başlaya bilər. Edilməyən iş siyahıda qalır.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Bu günün evi, sabahın dərsi, zəif mövzu. Hazırlıq: hazırdır, qismən hazırdır, hazır deyil.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Bu gün · Dərslər · Suallar · İmtahanlar · Oyunlar · Mövzular.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/04-bugun.png" alt="Yuxarı sinif bu gün ekranı">
+  <p class="cap"><b>Növbəti.</b> Kart tapşırığa və ya dərsə açılır. Açıq iş valideynə də görünür.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD · 5–11</p>
+  <h2>Dərslər</h2>
+  <p class="lead">Cədvəl müəllimin yazdığı mövzunu açır. 1–4-cü sinifdə bu düymənin adı Öyrən-dir.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Həftəlik cədvəl və sabahın dərsi. Hazırlıq nəticəsi həmin dərsin yanında durur.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Dərsə bax mövzunu, tapşırığı və PDF-i açır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/05-dersler.png" alt="Dərslər ekranı">
+  <p class="cap"><b>Növbəti.</b> Dərs tapşırığa, tapşırıq izaha gedir. Bitəndə Bu günə qayıdır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD</p>
+  <h2>Suallar</h2>
+  <p class="lead">İstənilən mövzudan sual vermək olar. Hazır cavab açılmır.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Sual sahəsi. Şəkil və səs. Mövzu kitabxanasından da gəlmək olur.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>İzah et bələdçini açır. Birinci cavab son cavab olmur.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/06-suallar.png" alt="Suallar ekranı">
+  <p class="cap"><b>Növbəti.</b> İzah. Sərbəst mövzu ev tapşırığını silmir.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD · ƏSAS FƏRQ</p>
+  <h2>İzah</h2>
+  <p class="lead">Bələdçi bir hissəni göstərir və bir sual verir. Animasiya həmin addımın özüdür.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Solda görüntü, sağda bələdçi. Hissə sayğacı. Cavab yeri.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Yoxla növbəti hissəni açır. Başa düşmədim həmin hissəni kiçildir, bütün sualı təkrar açmır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/07-izah.png" alt="İzah ekranı">
+  <p class="cap"><b>Növbəti.</b> Hissələr bitəndə üsul bir yerdə yığılır və Bu günə qayıdılır. Birinci görüntü son cavabı açmır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD · 5–11</p>
+  <h2>İmtahanlar</h2>
+  <p class="lead">Üç qapı var. 1–4-cü sinifdə bunlar Öyrən içində kiçik kart olur.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>KSQ, keçmiş rəsmi suallar, sınaq imtahanı. Keçmiş suallar il və mövzu ilə işarələnib.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Hər kart imtahan sualına gedir. Sual da eyni izah qaydası ilə açılır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/08-imtahan.png" alt="İmtahanlar ekranı">
+  <p class="cap"><b>Növbəti.</b> KSQ bitəndə xülasə açılır: nə tutulub, nə qalıb. Sınaq rəsmi tapşırığı bağlamır. Rəsmi balı müəllim yazır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">ŞAGİRD</p>
+  <h2>Oyunlar</h2>
+  <p class="lead">Hazır oyun mövzuya bağlıdır. Qrup oyununu müəllim açır.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Bu həftənin oyunu, digər hazır oyunlar, açıq qrup oyunu.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Oyuna gir. Qrup oyununda şagird yalnız öz nəticəsini görür.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/09-oyun.png" alt="Oyunlar ekranı">
+  <p class="cap"><b>Növbəti.</b> Oyun bitəndə Bu gün. Oyun təkbaşına ev tapşırığını və KSQ-ni bağlamır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">VALİDEYN</p>
+  <h2>Bu gün</h2>
+  <p class="lead">Ana və ata eyni kartı görür. Uşağın yerinə tapşırıq həll olunmur.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Açıq işlər və sabahın hazırlıq nəticəsi. 1–4-cü sinifdə yazı təsdiqi.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Uşaqlar · Bu gün · Edilməyənlər · Hazırlıq · KSQ. Yazını təsdiqlə şəkil səhifəsinə gedir.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/10-valideyn.png" alt="Valideyn ekranı">
+  <p class="cap"><b>Növbəti.</b> Təsdiq “bu, uşağın öz yazısıdır” deməkdir. Şəkilsiz təsdiq işi bağlamır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">MÜƏLLİM</p>
+  <h2>Masa</h2>
+  <p class="lead">Şagird qabığından ayrıdır. Yalnız dərs dediyi sinif və fənn görünür.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Bu günün dərsi, gözləyən yazılar, qrup oyunu. Sol menyu: Masa, Siniflər, Dərslər, Yazılar, KSQ, Oyun, Sınaq.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Dərs yaz PDF-i şagirdin evinə salır. Yazılar qəbul və qaytarma açır.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/11-muellim.png" alt="Müəllim masası">
+  <p class="cap"><b>Növbəti.</b> Qaytarılan yazı yenidən edilməmiş sayılır. Yalnız “Qəbul olundu” planı bağlayır.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">MÜƏLLİM · REAL KARTDAN AYRI</p>
+  <h2>Sınaq</h2>
+  <p class="lead">Müəllim dərsi, animasiyanı və izahı burada yoxlayır. Şagirdin FİN qeydi dəyişmir.</p>
+  <div class="row">
+    <div><span class="label">EKRANDA NƏ VAR</span><p>Dərslik görüntüsü və izahın hissələri. Üst zolaqda “real kart deyil” yazılır.</p></div>
+    <div><span class="label">DÜYMƏLƏR</span><p>Sınaqda saxla və ya Dərsə keçir. Keçirilən məzmun şagirdin dərsinə düşür.</p></div>
+  </div>
+  <img class="screen" src="ekranlar/12-sinaq.png" alt="Sınaq ekranı">
+  <p class="cap"><b>Növbəti.</b> Sınaq nəticəsi “sınaq” kimi qalır. Rəsmi ev tapşırığı bağlanmır və valideynə buraxılmış iş kimi getmir.</p>
+</section>
+
+</body>
+</html>
