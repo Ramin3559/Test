@@ -18,7 +18,7 @@
     size: A4;
     margin: 16mm 15mm 18mm 15mm;
     @bottom-left {
-      content: "EduClass · Texniki plan · 3-cü müzakirə nüsxəsi";
+      content: "EduClass · Texniki plan · 4-cü müzakirə nüsxəsi";
       font-family: "Noto Sans", sans-serif;
       font-size: 9px;
       color: #6b7289;
@@ -191,6 +191,87 @@
     font-size: 9pt;
     font-weight: 700;
   }
+  .board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 14px;
+  }
+  .wire { break-inside: avoid; }
+  .wire h3 { margin: 0 0 6px; font-size: 11pt; }
+  .frame {
+    border: 1.5px solid #2a2168;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f7f8fc;
+    min-height: 210px;
+  }
+  .top, .dock, .seg, .field, .block, .btn, .scene {
+    font-size: 8.5pt;
+  }
+  .top {
+    background: #2a2168;
+    color: white;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: white;
+    border-bottom: 1px solid #d9deea;
+    flex-wrap: wrap;
+  }
+  .menu span, .dock span {
+    background: #efeaff;
+    color: #2a2168;
+    border-radius: 99px;
+    padding: 2px 6px;
+    font-weight: 700;
+  }
+  .menu span.on, .dock span.on { background: #2a2168; color: white; }
+  .bodypad { padding: 8px; display: grid; gap: 6px; }
+  .seg { display: flex; gap: 4px; }
+  .seg b {
+    flex: 1;
+    text-align: center;
+    background: white;
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    padding: 4px 0;
+  }
+  .seg b.on { background: #2a2168; color: white; border-color: #2a2168; }
+  .field, .block {
+    background: white;
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .btn {
+    background: #6d5bd0;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    padding: 6px;
+    font-weight: 700;
+  }
+  .scene {
+    background: #e7e4f8;
+    border-radius: 8px;
+    min-height: 72px;
+    padding: 8px;
+  }
+  .dock {
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+    background: white;
+    border-top: 1px solid #d9deea;
+  }
+  .jump { font-size: 9pt; margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -201,7 +282,7 @@
   <h1>Texniki plan</h1>
   <p class="sub">Ümumtəhsil məktəbinin şagirdi üçün süni intellekt dəstəkli fərdi repetitor. Lazım olanda dərs animasiyalı görüntü ilə izah olunur. 1–11-ci sinif, bütün fənlər.</p>
   <div class="meta">
-    <div><b>Status</b> 3-cü müzakirə nüsxəsi, 14 dekabr 2026</div>
+    <div><b>Status</b> 4-cü müzakirə nüsxəsi, 14 dekabr 2026</div>
     <div><b>Əhatə</b> Plan və təqdimat eyni tam məhsulu təsvir edir</div>
     <div><b>Dil</b> Azərbaycan, rus, ingilis</div>
     <div><b>Əsas</b> educlass.online üzərindəki 1–4-cü sinif testi</div>
@@ -507,17 +588,195 @@
 <p>Hər müəllimin öz iş masası var. Orada yalnız dərs dediyi sinif və fənn durur. Müəllim keçdiyi mövzunu, ev tapşırığını, PDF-i, şagirdin fəaliyyətini, qrup oyununu və sınağı bu masadan aparır.</p>
 <p>Məlumat şagird kartının üzərində bir dəfə durur. Müəllim masası həmin kartı göstərir, ikinci nüsxə yaratmır. Sinif rəhbəri cədvəli və sinif siyahısını görür. Fənn müəllimi öz xanasını doldurur. Açıq yazını qəbul etmək və KSQ xülasəsinə baxmaq da bu masadadır.</p>
 
-<h2>18. Komandanın müzakirəsinə qalanlar</h2>
-<p>Qayda bu sənəddə bağlanıb. Aşağıdakılar növbəti müzakirədə dəqiqləşir. Səhifə adları planın qaydası qəbul olunduqdan sonra yazılır.</p>
+<h2>18. Səhifələr və ekranlar</h2>
+<p>Bu bölmə komanda ilə səhifə-səhifə gəzmək üçündür. Görüntülər təxminidir. Rəng və şəkil sonra dəqiqləşir. Adlar təklifdir, komanda dəyişə bilər.</p>
+<p>Hər rolun öz qabığı var. Üst zolaqda EduClass, dil və çıxış durur. Şagird 1–4-cü sinifdə altdan böyük düymələrlə gedir. 5–11-ci sinifdə düymələr üstdədir. Valideyn və müəllim ayrı menyu görür.</p>
+
+<h3>Menyular</h3>
+<table>
+  <thead><tr><th>Qabıq</th><th>Düymələr</th></tr></thead>
+  <tbody>
+    <tr><td>Şagird, 1–4</td><td>Bu gün · Öyrən · Sual · Oyun</td></tr>
+    <tr><td>Şagird, 5–11</td><td>Bu gün · Dərslər · Suallar · İmtahanlar · Oyunlar · Mövzular</td></tr>
+    <tr><td>Valideyn</td><td>Uşaqlar · Bu gün · Edilməyənlər · Hazırlıq · KSQ</td></tr>
+    <tr><td>Müəllim</td><td>Masa · Siniflər · Dərslər · Yazılar · KSQ · Oyun · Sınaq</td></tr>
+  </tbody>
+</table>
+
+<h3>Girişdən kabinetə</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Dil</td><td>Azərbaycan, rus, ingilis. Seçim yadda qalır.</td><td>Giriş</td></tr>
+    <tr><td>Giriş</td><td>FİN, daxil ol, qeydiyyat düyməsi.</td><td>Kart varsa Bu gün, Uşaqlar və ya Masa. Yoxdursa Qeydiyyat.</td></tr>
+    <tr><td>Qeydiyyat</td><td>Üç yol: Şagird, Valideyn, Müəllim. Şagird: FİN, ad, soyad, məktəb, sinif. Valideyn: öz adı və uşağın FİN-i. Müəllim: ad, məktəb, fənn, siniflər.</td><td>Şagird Bu günə, valideyn Uşaqlara, müəllim Masaya düşür.</td></tr>
+  </tbody>
+</table>
+
+<h3>Şagird səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Bu gün</td><td>Bu günün ev tapşırığı, sabahın dərsi, hazırlıq nəticəsi, bir zəif mövzu. 1–4-də virtual bələdçi salamlayır.</td><td>Tapşırıq, Dərs, Sual, Oyun.</td></tr>
+    <tr><td>Dərslər</td><td>Həftəlik cədvəl və fənlər. 1–4-də bu düymənin adı Öyrən-dir.</td><td>Dərs.</td></tr>
+    <tr><td>Dərs</td><td>Mövzu, dərslik hissəsi, müəllimin yazdığı tapşırıq, PDF.</td><td>Tapşırıq.</td></tr>
+    <tr><td>Tapşırıq</td><td>Status, başla, dəftər şəklini göndər. Platforma işi burada həll olunur.</td><td>İzah. Bitəndə Bu gün.</td></tr>
+    <tr><td>Suallar</td><td>Sualı yaz, şəklini çək və ya səslə de. Mövzu seç.</td><td>İzah.</td></tr>
+    <tr><td>İzah</td><td>Virtual bələdçi, bir hissə, animasiya, cavab yeri, «başa düşmədim». Bütün sual təkrar açılmır.</td><td>Növbəti hissə. Hissələr bitəndə qısa xülasə və Bu gün.</td></tr>
+    <tr><td>İmtahanlar</td><td>KSQ, keçmiş rəsmi suallar, sınaq imtahanı. 1–4-də bu səhifə Öyrən içində kiçik kart olur.</td><td>İmtahan sualı.</td></tr>
+    <tr><td>İmtahan sualı</td><td>Eyni izah qaydası. Sonda KSQ xülasəsi və ya sınaq nəticəsi.</td><td>İmtahanlar. Sınaq rəsmi tapşırığı bağlamır.</td></tr>
+    <tr><td>Oyunlar</td><td>Mövzuya bağlı hazır oyunlar.</td><td>Oyun, sonra Bu gün. Ev tapşırığını təkbaşına bağlamır.</td></tr>
+    <tr><td>Qrup oyunu</td><td>Müəllim açıbsa sinif eyni oyuna qoşulur. Şagird öz nəticəsini görür.</td><td>Bu gün.</td></tr>
+    <tr><td>Mövzular</td><td>Sərbəst mövzu kitabxanası. 5–11 menyusunda durur. 1–4-də Öyrən içindədir.</td><td>Mövzu, oradan İzah. Ev tapşırığını silmir.</td></tr>
+  </tbody>
+</table>
+
+<h3>Valideyn səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Uşaqlar</td><td>Bağlı kartlar. Ana və ata eyni kartı görür.</td><td>Seçilən uşağın Bu günü.</td></tr>
+    <tr><td>Bu gün</td><td>Plan, edilməyənlər, sabahın hazırlıq nəticəsi.</td><td>Tapşırığa baxış. Valideyn uşağın yerinə həll etmir.</td></tr>
+    <tr><td>Edilməyənlər</td><td>Açıq qalan işlərin siyahısı və bildiriş.</td><td>Həmin tapşırığın statusu.</td></tr>
+    <tr><td>Hazırlıq</td><td>Sabahkı hər dərs: hazırdır, qismən hazırdır, hazır deyil.</td><td>Qalan mövzunun adı.</td></tr>
+    <tr><td>Təsdiq</td><td>1–4. Dəftər şəkli və «bu, uşağın öz yazısıdır».</td><td>Bu gün. Şəkilsiz təsdiq işi bağlamır.</td></tr>
+    <tr><td>KSQ</td><td>Nə yoxlanıb, nə tutulub, nə qalıb.</td><td>Təkrar mövzuya baxış.</td></tr>
+  </tbody>
+</table>
+
+<h3>Müəllim səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Masa</td><td>Bu günün dərsləri, gözləyən yazılar, açıq oyun, sınaq. Yalnız öz fənn və sinfi.</td><td>Dərs yaz, Yazılar, Oyun, Sınaq.</td></tr>
+    <tr><td>Siniflər</td><td>Dərs dediyi siniflər və şagird kartları.</td><td>Şagirdin Bu gününə baxış.</td></tr>
+    <tr><td>Dərslər</td><td>Keçilən mövzu, tapşırıq, son tarix, PDF yüklə.</td><td>Masa. Suallar şagirdin ev planına düşür.</td></tr>
+    <tr><td>Yazılar</td><td>İnşa və ifadənin şəkli. Qəbul et və ya qaytar.</td><td>Masa. Qaytarılan iş yenidən edilməmiş sayılır.</td></tr>
+    <tr><td>KSQ</td><td>Sinfin xülasəsi. Rəsmi bal burada yazılır.</td><td>Şagird kartı.</td></tr>
+    <tr><td>Oyun</td><td>Hazır oyunu sinfə və ya qrupa aç.</td><td>Qrup oyunu. Bitəndə sinfin nəticəsi.</td></tr>
+    <tr><td>Sınaq</td><td>Real kartdan ayrı dərs, animasiya və izah yoxlaması.</td><td>Dərsə keçir və ya sınaqda saxla. FİN qeydi dəyişmir.</td></tr>
+  </tbody>
+</table>
+
+<h3>Təxmini qabıqlar</h3>
+<p>Aşağıdakı çərçivələr yekun dizayn deyil. Komanda hər çərçivənin üstündə dayanıb düymənin adını və növbəti səhifəni dəyişə bilər.</p>
+<div class="board">
+  <article class="wire">
+    <h3>Qeydiyyat</h3>
+    <div class="frame">
+      <div class="top"><span>EduClass</span><span>AZ</span></div>
+      <div class="bodypad">
+        <div class="seg"><b class="on">Şagird</b><b>Valideyn</b><b>Müəllim</b></div>
+        <div class="field">FİN</div>
+        <div class="field">Ad, soyad</div>
+        <div class="field">Məktəb və sinif · əl ilə</div>
+        <div class="btn">Kartı aç</div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Şagird Bu günə düşür. Valideyn yolu Uşaqlara, müəllim yolu Masaya aparır.</p>
+  </article>
+  <article class="wire">
+    <h3>Bu gün · 1–4</h3>
+    <div class="frame">
+      <div class="top"><span>EduClass</span><span>1-ci sinif</span></div>
+      <div class="bodypad">
+        <div class="scene">Virtual bələdçi · bu gün bir işin var</div>
+        <div class="block">Ev tapşırığı · başla</div>
+        <div class="block">Sabahın dərsi · hazır deyil</div>
+      </div>
+      <div class="dock"><span class="on">Bu gün</span><span>Öyrən</span><span>Sual</span><span>Oyun</span></div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Başla Tapşırığa, Sual İzaha, Oyun hazır oyuna gedir.</p>
+  </article>
+  <article class="wire">
+    <h3>Bu gün · 5–11</h3>
+    <div class="frame">
+      <div class="top"><span>EduClass</span><span>7A</span></div>
+      <div class="menu"><span class="on">Bu gün</span><span>Dərslər</span><span>Suallar</span><span>İmtahanlar</span><span>Oyunlar</span><span>Mövzular</span></div>
+      <div class="bodypad">
+        <div class="block">Riyaziyyat evi · bu gün</div>
+        <div class="block">Sabah fizika · qismən hazırdır</div>
+        <div class="block">Zəif mövzu · kəsr</div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Dərslər cədvələ, Suallar İzaha, İmtahanlar KSQ və keçmiş suallara açılır.</p>
+  </article>
+  <article class="wire">
+    <h3>İzah</h3>
+    <div class="frame">
+      <div class="top"><span>Suallar</span><span>1 / 3 hissə</span></div>
+      <div class="bodypad">
+        <div class="scene">Bələdçi animasiyanı göstərir · bir hərəkət</div>
+        <div class="field">Cavabını yaz və ya de</div>
+        <div class="seg"><b class="on">Yoxla</b><b>Başa düşmədim</b></div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Düzgün cavab növbəti hissəni açır. Başa düşmədim həmin hissəni kiçildir. Sonda xülasə və Bu gün.</p>
+  </article>
+  <article class="wire">
+    <h3>İmtahanlar</h3>
+    <div class="frame">
+      <div class="top"><span>İmtahanlar</span><span>7A</span></div>
+      <div class="menu"><span>Bu gün</span><span>Dərslər</span><span>Suallar</span><span class="on">İmtahanlar</span><span>Oyunlar</span><span>Mövzular</span></div>
+      <div class="bodypad">
+        <div class="block">KSQ · riyaziyyat</div>
+        <div class="block">Keçmiş rəsmi suallar</div>
+        <div class="block">Sınaq imtahanı</div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Hər kart İmtahan sualına gedir. Sınaq rəsmi işi bağlamır. KSQ bitəndə xülasə açılır.</p>
+  </article>
+  <article class="wire">
+    <h3>Valideyn</h3>
+    <div class="frame">
+      <div class="top"><span>Valideyn</span><span>Uşaq · 3A</span></div>
+      <div class="menu"><span>Uşaqlar</span><span class="on">Bu gün</span><span>Edilməyənlər</span><span>Hazırlıq</span><span>KSQ</span></div>
+      <div class="bodypad">
+        <div class="block">2 iş açıqdır</div>
+        <div class="block">Sabah Azərbaycan dili · qismən hazırdır</div>
+        <div class="btn">Yazını təsdiqlə</div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Təsdiq şəkil səhifəsinə gedir. Valideyn tapşırığı uşağın yerinə həll etmir.</p>
+  </article>
+  <article class="wire">
+    <h3>Müəllim masası</h3>
+    <div class="frame">
+      <div class="top"><span>Müəllim</span><span>Riyaziyyat</span></div>
+      <div class="menu"><span class="on">Masa</span><span>Siniflər</span><span>Dərslər</span><span>Yazılar</span><span>KSQ</span><span>Oyun</span><span>Sınaq</span></div>
+      <div class="bodypad">
+        <div class="block">5A · bu gün kəsr · PDF yüklə</div>
+        <div class="block">3 yazı qəbul gözləyir</div>
+        <div class="block">Qrup oyununu aç</div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Dərslər mövzu və PDF-ə, Yazılar qəbul və qaytarmaya, Sınaq ayrı mühitə gedir.</p>
+  </article>
+  <article class="wire">
+    <h3>Sınaq</h3>
+    <div class="frame">
+      <div class="top"><span>Sınaq</span><span>real kart deyil</span></div>
+      <div class="bodypad">
+        <div class="block">Dərs animasiyasını yoxla</div>
+        <div class="block">İzahın hissələrini yoxla</div>
+        <div class="seg"><b>Sınaqda saxla</b><b class="on">Dərsə keçir</b></div>
+      </div>
+    </div>
+    <p class="jump"><b>Növbəti.</b> Dərsə keçir olanda məzmun şagirdin Dərs səhifəsinə düşür. FİN qeydi dəyişmir.</p>
+  </article>
+</div>
+
+<h2>19. Komandanın müzakirəsinə qalanlar</h2>
+<p>Qayda və səhifə xəritəsi bu sənəddə təklif olunub. Aşağıdakılar növbəti müzakirədə dəqiqləşir.</p>
 <ul>
-  <li>Menyu və səhifə adları: şagird, valideyn, müəllim.</li>
+  <li>Menyu adları bu nüsxədəki təklifdir. Komanda adı dəyişə bilər.</li>
   <li>Valideyn bildirişi platformanın içində qalır, yoxsa e-poçt və SMS də gedir.</li>
   <li>5–11-ci sinifdə inşa və ifadəni müəllimin qəbul etməsi bu sənəddəki qaydadır. Komanda bunu yumşaltmaq istəyə bilər.</li>
   <li>Birinci görüntü mühərrikləri bu sənəddə bağlanıb: sayğac, ədəd oxu, onluq, kəsr, cümlə qurucusu, proses addımları. Komanda sıranı dəyişə bilər.</li>
   <li>Test məktəbində sinfi kim açır. Bu sənəddə sinif rəhbəri və ya məktəb inzibatçısı açır, fənn müəllimi ora qoşulur.</li>
 </ul>
 <div class="note">
-  Bu, 3-cü müzakirə nüsxəsidir. Komandanın əlavəsi və dəyişikliyi növbəti nüsxəyə yazılır. Proqramın qurulması bu qayda qəbul olunduqdan sonra başlayır.
+  Bu, 4-cü müzakirə nüsxəsidir. Səhifə çərçivələri təxminidir. Komandanın əlavəsi və dəyişikliyi növbəti nüsxəyə yazılır. Proqramın qurulması bu qayda qəbul olunduqdan sonra başlayır.
 </div>
 
 </body>
