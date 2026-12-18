@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>EduClass — Texniki plan</title>
+<style>
+  @font-face {
+    font-family: "Noto Sans";
+    src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Sans";
+    src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm 15mm;
+    @bottom-left {
+      content: "EduClass · Texniki plan · 5-ci müzakirə nüsxəsi";
+      font-family: "Noto Sans", sans-serif;
+      font-size: 9px;
+      color: #6b7289;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: "Noto Sans", sans-serif;
+      font-size: 9px;
+      color: #6b7289;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: #1c2340;
+    font-family: "Noto Sans", "Liberation Sans", sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
+  h2 {
+    font-size: 16pt;
+    margin-top: 22px;
+    padding-top: 4px;
+    color: #2a2168;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 14px;
+    color: #1c2340;
+    break-after: avoid;
+  }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  strong { font-weight: 700; }
+  a { color: #2a2168; text-decoration: none; }
+
+  .cover {
+    height: 297mm;
+    padding: 28mm 20mm 18mm;
+    background: #1c2340;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    break-after: page;
+  }
+  .mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #6d5bd0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .brandline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+  .kicker {
+    margin-top: 48px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 10pt;
+    color: #c4bdf5;
+  }
+  .cover h1 {
+    font-size: 42pt;
+    letter-spacing: -0.04em;
+    margin: 10px 0 14px;
+  }
+  .cover .sub {
+    font-size: 16pt;
+    line-height: 1.35;
+    max-width: 150mm;
+    color: #e6e8f2;
+  }
+  .cover .meta {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    font-size: 11pt;
+    color: #d5d8e6;
+  }
+  .cover .meta b { display: block; color: white; font-size: 10pt; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 10pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #d9deea;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th { background: #f3f0ff; color: #2a2168; font-weight: 700; }
+  tr { break-inside: avoid; }
+
+  .note {
+    background: #f6f7fb;
+    border-left: 3px solid #6d5bd0;
+    padding: 8px 12px;
+    margin: 8px 0 12px;
+    break-inside: avoid;
+  }
+  .flow {
+    display: grid;
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: start;
+    break-inside: avoid;
+  }
+  .n {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #2a2168;
+    color: white;
+    font-size: 10pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step p { margin: 0; }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 12px;
+  }
+  .card {
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  .tag {
+    display: inline-block;
+    background: #efeaff;
+    color: #2a2168;
+    border-radius: 99px;
+    padding: 1px 8px;
+    font-size: 9pt;
+    font-weight: 700;
+  }
+  .shot { margin: 8px 0 14px; break-inside: avoid; }
+  .shot img {
+    width: 100%;
+    border: 1px solid #d5dced;
+    border-radius: 8px;
+  }
+  .shot figcaption { margin-top: 4px; font-size: 10pt; }
+  .pair { display: flex; gap: 12px; margin: 8px 0 14px; }
+  .pair .shot { flex: 1; margin: 0; }
+  .board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 14px;
+  }
+  .wire { break-inside: avoid; }
+  .wire h3 { margin: 0 0 6px; font-size: 11pt; }
+  .frame {
+    border: 1.5px solid #2a2168;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f7f8fc;
+    min-height: 210px;
+  }
+  .top, .dock, .seg, .field, .block, .btn, .scene {
+    font-size: 8.5pt;
+  }
+  .top {
+    background: #2a2168;
+    color: white;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: white;
+    border-bottom: 1px solid #d9deea;
+    flex-wrap: wrap;
+  }
+  .menu span, .dock span {
+    background: #efeaff;
+    color: #2a2168;
+    border-radius: 99px;
+    padding: 2px 6px;
+    font-weight: 700;
+  }
+  .menu span.on, .dock span.on { background: #2a2168; color: white; }
+  .bodypad { padding: 8px; display: grid; gap: 6px; }
+  .seg { display: flex; gap: 4px; }
+  .seg b {
+    flex: 1;
+    text-align: center;
+    background: white;
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    padding: 4px 0;
+  }
+  .seg b.on { background: #2a2168; color: white; border-color: #2a2168; }
+  .field, .block {
+    background: white;
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .btn {
+    background: #6d5bd0;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    padding: 6px;
+    font-weight: 700;
+  }
+  .scene {
+    background: #e7e4f8;
+    border-radius: 8px;
+    min-height: 72px;
+    padding: 8px;
+  }
+  .dock {
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+    background: white;
+    border-top: 1px solid #d9deea;
+  }
+  .jump { font-size: 9pt; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="brandline"><div class="mark">EC</div> EduClass</div>
+  <div class="kicker">Komanda müzakirəsi üçün</div>
+  <h1>Texniki plan</h1>
+  <p class="sub">Ümumtəhsil məktəbinin şagirdi üçün süni intellekt dəstəkli fərdi repetitor. Lazım olanda dərs animasiyalı görüntü ilə izah olunur. 1–11-ci sinif, bütün fənlər.</p>
+  <div class="meta">
+    <div><b>Status</b> 5-ci müzakirə nüsxəsi, 14 dekabr 2026</div>
+    <div><b>Əhatə</b> Plan və təqdimat eyni tam məhsulu təsvir edir</div>
+    <div><b>Dil</b> Azərbaycan, rus, ingilis</div>
+    <div><b>Əsas</b> educlass.online üzərindəki 1–4-cü sinif testi</div>
+  </div>
+</section>
+
+<h2>1. Bu sənəd nədir</h2>
+<p>EduClass məktəbin qiymətini və müəllimini əvəz edən proqram deyil. Şagirdin yanında duran repetitordur. Müəllim dərsini, mövzusunu və ev tapşırığını burada aparır. Şagird tapşırığı platformada, üsulu öyrənə-öyrənə işləyir. Valideyn evladının nə etdiyini, nəyin qaldığını və sabahkı dərsə hazır olub-olmadığını görür.</p>
+<p>İndiki test məhsulu 1–4-cü sinif üçündür. Orada şagird və müəllim paneli, məktəb kabineti, dərs xəritəsi, öyrədici oyunlar və ev tapşırığı köməkçisi var. Köməkçi şəkli oxuyur və cavabı demədən addım-addım izah edir. Bu plan həmin bazanı saxlayır və onu 1–11-ci sinif, bütün fənlər və nazirlik səviyyəsinə qaldırır.</p>
+<p>Məzmun, yəni hər fənnin dərs mətnləri, sonra eyni şablona doldurulur. Şablon və iş qaydası əvvəldən tamdır. İlk işlək yol hazırkı 1–4-cü sinif testindən çıxır və eyni qayda yuxarı siniflərə uzanır.</p>
+
+<h2>2. Üstün fərq</h2>
+<p>Oxşar platformalarda dərs, tapşırıq və video olur. EduClass-ı ayıran iki şey bir yerdə işləyir: süni intellekt dəstəyi və lazım olanda animasiyalı görüntü ilə izah.</p>
+<div class="cols">
+  <div class="card">
+    <h3>Süni intellekt</h3>
+    <p>Repetitor şagirdin sinfini, dərsliyini, tapşırığını və həmin andakı qavramasını tanıyır. Hazır cavabı vermir. Üsulu bu uşağa görə addım-addım, ətraflı öyrədir. Sual ev tapşırığından, PDF-dən və ya şagirdin dərsə bağlı öz sualından gələ bilər. Mühərrik eynidir.</p>
+  </div>
+  <div class="card">
+    <h3>Animasiyalı izah</h3>
+    <p>İzah mətnlə qalanda məfhum görünmürsə, həmin addım hərəkətli görüntüyə keçir. Animasiya ayrıca film deyil. Addımın özüdür. Səhnə oynayır, dayanır, şagird suala cavab verir, növbəti səhnə açılır.</p>
+  </div>
+</div>
+<h3>Animasiya nə vaxt açılır</h3>
+<ul>
+  <li>Məfhum görünməlidirsə: say, ədəd oxu, onluq, kəsr, fiqur, qrafik, cümlə quruluşu, proses, xəritə, zaman xətti.</li>
+  <li>Şagird «başa düşmədim» deyirsə, bütün sual yenidən açılmır. Cari addım hissələrə bölünür və hər hissə ayrıca göstərilir.</li>
+  <li>Tərif, inşa və fakt üçün izah mətn və səslə qalır. Süni intellekt həmin addımı da addım-addım aparır.</li>
+</ul>
+<h3>Görüntü necə yaranır</h3>
+<p>Hər sual üçün yeni video faylı yaradılmır. Gözləmə dərsin ritmini qırmır. Əvvəl bazadakı dərslik animasiyası açılır. O tapılmayanda hazır mühərrik həmin anda doldurulur. Eyni sualın səhnəsi yadda saxlanır, növbəti şagird gözləmir.</p>
+<ol>
+  <li><strong>Görüntü mühərrikləri.</strong> Sayğac, ədəd oxu, onluq kublar, kəsr zolağı, fiqur, cümlə qurucusu, proses addımları, xəritə, zaman xətti. Mühərrik hazırdır. İçini bu tapşırığın ədədləri və sözləri doldurur. «3 alma + 2 alma» alma sayğacını işə salır. «1/2» kəsr zolağını işə salır.</li>
+  <li><strong>Süni intellekt səhnə yazır.</strong> Hər addım üçün dörd şey çıxır: nə görünür, nə hərəkət edir, hansı bir cümlə deyilir, sonda hansı sual verilir. Son nəticə səhnənin əvvəlində görünmür.</li>
+  <li><strong>Ən çox keçilən mövzular əvvəlcədən qurulur.</strong> Eyni mühərrik dilində. Hər uşağın keçdiyi yolda keyfiyyət yüksək olur. Tanınmayan sualda uyğun mühərrik varsa o doldurulur. Uyğun mühərrik tapılmayanda izah mətn addımında qalır.</li>
+</ol>
+<h3>Yaş və qavrama səhnəni dəyişir</h3>
+<p>Kiçik sinifdə və zəif qavramada az əşya, yavaş hərəkət, böyük yazı və bir səhnədə bir hərəkət olur. Yuxarı sinifdə və güclü qavramada səhnə qısalır, əşyadan sonra riyazi və ya qrammatik yazılış görünür. Səsin dili şagirdin seçdiyi platforma dilidir.</p>
+<p>Görüntü kurikulumun üsulunu göstərir. Şagird istiqamətverici suala cavab verəndən sonra üsul bir səhnədə yığılır.</p>
+
+<h2>3. Bağlanan qərarlar</h2>
+<table>
+  <thead><tr><th>Mövzu</th><th>Qərar</th></tr></thead>
+  <tbody>
+    <tr><td>Əhatə</td><td>1–11-ci sinif, bütün məktəb fənləri, eyni dərinlik. Həm planda, həm təqdimatda.</td></tr>
+    <tr><td>Dil</td><td>Şagird platformanın dilini özü seçir: Azərbaycan, rus, ingilis. Dərsliyin dili ayrıca qeyd olunur.</td></tr>
+    <tr><td>Şagird kartı</td><td>Bir uşaq, bir kart. Açar FİN-dir. Kart 1-ci sinifdən 11-ə qədər eyni qalır.</td></tr>
+    <tr><td>Dəyişən sahələr</td><td>Ad, soyad, məktəb, sinif, fənn və müəllim dəyişə bilər. Kart dəyişmir.</td></tr>
+    <tr><td>Nazirliyə qədər</td><td>Məktəb, sinif, fənn və müəllim əl ilə doldurulur. Sahə «nazirlikdən gözlənilir» işarəsi daşıyır.</td></tr>
+    <tr><td>Nazirlikdən sonra</td><td>Rəsmi sahələr Elm və Təhsil Nazirliyinin şagird bazasından FİN ilə gəlir və yenilənir.</td></tr>
+    <tr><td>Plan</td><td>Tövsiyədir. Şagird proqramın sırasını götürə bilər və ya özü fənn və mövzu seçə bilər.</td></tr>
+    <tr><td>Edilməyən iş</td><td>Siyahıda qalır və valideynə bildirilir.</td></tr>
+    <tr><td>Sabahkı dərs</td><td>Hazırlıq nəticəsi: hazırdır, qismən hazırdır, hazır deyil.</td></tr>
+    <tr><td>Əl yazısı</td><td>Şəkil məcburidir. Sistem şəkli yoxlayır. 1–4-cü sinifdə valideyn təsdiqi də lazımdır. Açıq yazını müəllim qəbul edir.</td></tr>
+    <tr><td>PDF</td><td>Müəllim ev tapşırığını PDF yükləyir. Suallar şagirdin ev planına düşür.</td></tr>
+    <tr><td>Material</td><td>Şagirdin sinfinə aid rəsmi dərslik açıqdır. Keçmiş illərin rəsmi TQDK/DİM sualları da açıqdır.</td></tr>
+    <tr><td>Üstün fərq</td><td>Süni intellekt üsulu addım-addım öyrədir. Lazım olanda həmin addım animasiyalı görüntüyə keçir.</td></tr>
+    <tr><td>Animasiya</td><td>Ayrıca film deyil. Sayğac, ədəd oxu, onluq, kəsr, fiqur, cümlə, proses, xəritə və zaman xətti mühərrikləri bu tapşırığın ədədləri ilə doldurulur. Uyğun mühərrik tapılmayanda izah mətn addımında qalır.</td></tr>
+    <tr><td>Profil</td><td>Öyrənmə profilidir: maraq, qavrama tempi, güclü və zəif mövzu. Klinik diaqnoz deyil.</td></tr>
+    <tr><td>Animasiya vaxtı</td><td>Yeni video gözlənilmir. Əvvəl dərslik animasiyası, sonra hazır mühərrik. Eyni səhnə yadda qalır.</td></tr>
+    <tr><td>Hissəli izah</td><td>«Başa düşmədim» bütün sualı yenidən açmır. Cari addım hissələrə bölünür.</td></tr>
+    <tr><td>KSQ</td><td>Kiçik summativdən sonra şagird, valideyn və müəllimə qısa xülasə düşür. Rəsmi qiyməti müəllim yazır.</td></tr>
+    <tr><td>Sınaq mühiti</td><td>Real kartdan ayrı sandbox. Sınaq rəsmi tapşırığı bağlamır və FİN qeydini dəyişmir.</td></tr>
+    <tr><td>Ekran</td><td>1–4, 5–8 və 9–11 üçün ayrı qabıq. Müəllimin ekranı və öz iş masası ayrıdır.</td></tr>
+    <tr><td>Telefon və kompüter</td><td>Eyni səhifə, eyni düymə adları. Ayrıca proqram yoxdur, brauzerdə açılır. Kompüterdə menyu üstdə və ya solda, məzmun yan-yanadır. Telefonda menyu altdadır, səhifə alt-alta yığılır.</td></tr>
+    <tr><td>Oyunlar</td><td>Hazır öyrədici oyunlar və müəllimin sinfə açdığı qrup oyunları. Oyun ev tapşırığını təkbaşına bağlamır.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Rollar</h2>
+<div class="cols">
+  <div class="card">
+    <h3>Şagird</h3>
+    <p>Planı görür, fənn və mövzu seçir, tapşırığı işləyir, sual verir, dəftər şəklini göndərir. 1–4-cü sinifdə valideyn eyni kartı aça bilər. 5–11-ci sinifdə şagirdin öz girişi olur. Kart eynidir.</p>
+  </div>
+  <div class="card">
+    <h3>Valideyn</h3>
+    <p>Öz hesabını uşağın FİN kartına bağlayır. Ana və ata eyni karta bağlanır. Edilməyənləri, sabahkı hazırlıq nəticəsini və əl yazısının şəklini görür. 1–4-cü sinifdə yazını təsdiqləyir.</p>
+  </div>
+  <div class="card">
+    <h3>Fənn müəllimi</h3>
+    <p>Dərs dediyi sinifləri və fənnini qeyd edir. Keçdiyi mövzunu, tapşırığı və ev tapşırığını yazır. PDF yükləyir. Açıq yazını qəbul edir və ya qaytarır.</p>
+  </div>
+  <div class="card">
+    <h3>Sinif rəhbəri və məktəb</h3>
+    <p>Test mərhələsində məktəbi, tədris ilini və sinif qrupunu (məsələn 5A) açır. Həftəlik cədvəli doldurur. Fənn müəllimi hazır xanaya mövzu və tapşırıq yazır.</p>
+  </div>
+</div>
+<p>Nazirlik hesabatı sonrakı mərhələnin roludur. Bu nüsxədə məktəb inzibatçısı sinfi və müəllim təyinatını görür. Müəllim yalnız öz fənnini və öz sinfini görür. Valideyn yalnız öz uşaqlarını görür.</p>
+
+<h2>5. Şagird kartı və FİN</h2>
+<p>Dövlət səviyyəsində ömürlük açar FİN-dir. Uşağın şəxsiyyət vəsiqəsində və doğum şəhadətnaməsində durur. Məktəb dəyişəndə FİN dəyişmir.</p>
+<p>Məktəbin dəftərindəki şəxsi iş nömrəsi məktəbə məxsusdur. Uşaq başqa məktəbə keçəndə dəyişə bilər. Sistem açarı olmur.</p>
+<p>Kartın üstündə bunlar durur: FİN, ad, soyad, məktəb, tədris ili, sinif qrupu, fənlər və hər fənnin müəllimi, bağlı valideynlər, şagird girişi, dərs lenti, tapşırıq statusları, hazırlıq nəticələri, öyrənmə profili.</p>
+<p>Eyni sinifdə eyni adlı iki uşaq ola bilər. Kartlar adla birləşmir. Birləşmə açarı FİN-dir. Uşaq kartı FİN yazılmadan açılmır. Eyni FİN ikinci kart açmır. Böyüyün öz FİN-i hələ yığılmır. Lazım olsa, o sahə nazirlik əlaqəsinə yaxın əlavə olunur.</p>
+
+<h3>Test mərhələsi</h3>
+<ol>
+  <li>Valideyn və ya məktəb FİN-i daxil edir. Kart açılır.</li>
+  <li>Nazirlik əlaqəsi hələ yoxdursa şəhər, rayon, məktəb, sinif, fənn və müəllim əl ilə yazılır. Valideyn və müəllim eyni siyahıdan seçir.</li>
+  <li>Bu sahələr «nazirlikdən gözlənilir» işarəsi daşıyır.</li>
+  <li>Rəsmi əlaqə açılan gün eyni FİN üzrə nazirlik bazasındakı məlumat kartın üstünə gəlir.</li>
+  <li>Ad, soyad, məktəb, sinif və müəllim nazirlikdə dəyişəndə kart qalır, sahələr yenilənir.</li>
+</ol>
+<p>Əlaqə rəsmi razılaşma ilə qurulur. FİN həssas məlumatdır. Ekranda yalnız ehtiyac olan yerdə, maskalanmış görünür. Müəllim şagirdi ad və siniflə görür.</p>
+
+<h3>Qeydiyyatın iki qapısı</h3>
+<p>Müəllim əvvəl gələrsə, fənnini və sinfini yazır. Həmin sinifdə kartı olan şagirdlər fənnə avtomatik taxılır. Kartı olmayan uşağı müəllim FİN ilə əlavə edir. Valideyn sonra həmin FİN ilə öz hesabını karta bağlayır.</p>
+<p>Valideyn əvvəl gələrsə, uşağın FİN-i ilə kartı açır, ləqəb, istifadəçi adı və şifrə qoyur. Uşaq özü qeydiyyatdan keçmir. Gündəlik giriş istifadəçi adı və şifrədir. FİN kartın açarıdır, uşaq onu hər gün yazmır. Müəllim sinfə həmin FİN-i əlavə edəndə yeni kart yaranmır. İkinci böyük eyni FİN-i və ailə kodunu yazanda mövcud karta bağlanır.</p>
+
+<h2>6. Sistem işi necə görür</h2>
+<p>Bir repetitor mühərriki var. İki giriş var. Məzmun boş olsa da qayda eynidir.</p>
+<div class="cols">
+  <div class="card">
+    <span class="tag">Xətt A · Məcburi</span>
+    <h3>Dərs və tapşırıq</h3>
+    <p>Həftəlik cədvəl, müəllimin keçdiyi mövzu, verdiyi tapşırıq, evə yüklədiyi PDF. Planın onurğası budur. Edilməyəni valideyn görür.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Xətt B · Seçim</span>
+    <h3>Ümumi mövzular</h3>
+    <p>Fənnin içində ayrı-ayrı mövzular, hər mövzunun izahı, nümunəsi və sualları. Şagird dərsə bağlı öz sualını ayrıca verə bilir. Proqram həmin sualı da eyni ətraflı yolla, addım-addım izah edir. Ev tapşırığını bağlamır.</p>
+  </div>
+</div>
+<div class="flow">
+  <div class="step"><div class="n">1</div><p>Cədvəl sabahın dərslərini verir. Müəllim bu günün mövzusunu və ev tapşırığını yazır.</p></div>
+  <div class="step"><div class="n">2</div><p>Plan tövsiyə sırasını qurur. Şagird sıranı götürür və ya özü fənn və mövzu seçir.</p></div>
+  <div class="step"><div class="n">3</div><p>Platformadakı sual platformada yoxlanır. Dəftər işinin şəkli yoxlanır. PDF-dəki suallar ev planına düşür.</p></div>
+  <div class="step"><div class="n">4</div><p>Repetitor üsulu addım-addım öyrədir. Məfhum görünməlidirsə və ya şagird başa düşmədikdə həmin addım animasiya mühərriki ilə açılır.</p></div>
+  <div class="step"><div class="n">5</div><p>Bitmə statusu karta yazılır. Valideynə bildiriş gedir. Sabahkı dərs üçün hazırlıq nəticəsi çıxır.</p></div>
+</div>
+
+<h2>7. Məzmun şablonu</h2>
+<p>Hər fənn, hər sinif və hər dil eyni şablondan keçir. Mətn sonra doldurulur. Şablon dolu olur ki, doldurma yolu bir olsun.</p>
+<p>Hər dərs vahidində bunlar durur: sinif, fənn, tədris dili, dərslik, bölmə, mövzu, dərs, tapşırıq, bacarıq, addım-addım izah, animasiya yeri, tez-tez edilən səhv, tapşırığın növü.</p>
+<p>Tapşırığın növü bitmə qaydasını seçir. Üç növ var.</p>
+<table>
+  <thead><tr><th>Növ</th><th>Nədir</th><th>Nə vaxt bitir</th></tr></thead>
+  <tbody>
+    <tr><td>Platforma işi</td><td>Seçim, ədəd, qısa cavab, addım-addım həll</td><td>Şagird addımları platformada işləyəndə. «Etdim» düyməsi təkbaşına bağlamır.</td></tr>
+    <tr><td>Dəftər işi</td><td>Dəftərdə həll, xətt, cədvəl, rəsm</td><td>Şəkil sistem yoxlamasından keçəndə. 1–4-cü sinifdə valideyn təsdiqi də lazımdır.</td></tr>
+    <tr><td>Açıq yazı</td><td>İnşa, ifadə, şərh, esse</td><td>Şəkil yoxlamasından keçəndən sonra müəllim qəbul edəndə.</td></tr>
+  </tbody>
+</table>
+
+<h2>8. Gündəlik plan</h2>
+<p>Plan hər gün şagirdə deyir: sabahın dərsləri nədir, bu gün nədən başla, nəyi təkrar et, nə sonda qalsın. Valideyn eyni planı görür. Şagird tövsiyəni götürə bilər və ya istədiyi fəndən, istədiyi ümumi mövzudan başlaya bilər.</p>
+<ol>
+  <li>Son tarixi bu gün olan ev tapşırığı.</li>
+  <li>Sabahkı dərs. Müəllim mövzunu yazıbsa, hazırlıq həmin mövzudandır.</li>
+  <li>Tapşırıq və sual-cavabdan sonra zəif çıxan mövzunun təkrarı.</li>
+  <li>Vaxt qalırsa, fənnin növbəti mövzusu. İmtahan ili yaxındırsa, həmin mövzunun rəsmi imtahan sualları bu addımdadır.</li>
+</ol>
+<p>Vaxt azdırsa planda ev tapşırığı və bir zəif mövzu qalır. Qavrama zəifdirsə eyni mövzu daha qısa addım və daha əyani izahla gedir, yeni mövzu açılmır. Qavrama güclüdürsə tapşırıqdan sonra bir pillə irəli keçir. Axşam qısa blok, həftə sonu təkrar bloku olur.</p>
+<p>Sərbəst mövzu seçimi ev tapşırığını siyahıdan silmir. Edilməyən iş «edilməyib» qalır və valideynə bildirilir.</p>
+
+<h2>9. Əl yazısının yoxlanması</h2>
+<p>İnşa, ifadə, dəftərdə həll olunmuş məsələlər və xətt işi platformanın içində kliklə bitmir. Sübut dəftər səhifəsinin şəklidir. Şəkli şagird və ya valideyn yükləyə bilər. Kiçik sinifdə şəkil çəkmək valideynə daha rahatdır.</p>
+<p>Sistem şəkli bu suallarla yoxlayır:</p>
+<ol>
+  <li>Şəkil açılır və yazı oxunur. Oxunmursa status «yenidən çək» qalır, tapşırıq bitmir.</li>
+  <li>Səhifə boş deyil və əl yazısı var.</li>
+  <li>İş bu tapşırığa aiddir: mövzu, sual nömrəsi və ya müəllimin verdiyini şəkildə görmək olur.</li>
+  <li>Tələb olunan həcm var. İnşada abzas, məsələdə həll addımları, xətdə sətir.</li>
+  <li>Riyaziyyat səhifəsində yalnız son cavab varsa, status «addımlar çatmır» qalır.</li>
+  <li>Eyni şəkil başqa tapşırığa bağlanmır.</li>
+</ol>
+<p>1–4-cü sinifdə şəkil yoxlamadan keçəndən sonra valideyn təsdiqi tapşırığı bağlayır. Təsdiqin mənası budur: bu, uşağın öz yazısıdır və tapşırığa aiddir. Şəkilsiz təsdiq tapşırığı bağlamır.</p>
+<p>5–11-ci sinifdə adi dəftər işini sistem yoxlaması bağlayır. İnşa, ifadə və esse şəkil yoxlamasından sonra «müəllimə göndərildi» statusunda qalır. Müəllim qəbul edir və ya qaytarır. Qaytarılan iş yenidən edilməmiş sayılır. Valideyn şəkli və statusu görür.</p>
+<p>Açıq yazıda repetitor quruluş haqqında izah verə bilər: giriş var, nümunə azdır, mövzudan kənardır. Rəsmi qiyməti müəllim yazır.</p>
+<table>
+  <thead><tr><th>Status</th><th>Mənası</th></tr></thead>
+  <tbody>
+    <tr><td>Edilməyib</td><td>İşə başlanmayıb və ya qaytarılıb.</td></tr>
+    <tr><td>Şəkil gözlənilir</td><td>Dəftər işidir, sübut hələ yoxdur.</td></tr>
+    <tr><td>Yenidən çək</td><td>Şəkil oxunmur və ya tapşırığa uyğun gəlmir.</td></tr>
+    <tr><td>Addımlar çatmır</td><td>Səhifədə yalnız son cavab var.</td></tr>
+    <tr><td>Valideyn təsdiqi gözlənilir</td><td>1–4-cü sinif. Şəkil keçib, təsdiq qalıb.</td></tr>
+    <tr><td>Müəllimə göndərildi</td><td>Açıq yazı müəllimin qəbulunu gözləyir.</td></tr>
+    <tr><td>Qəbul olundu</td><td>Tapşırıq bitib. Plandan çıxır.</td></tr>
+  </tbody>
+</table>
+<p>Gündəlik plan və valideyn bildirişi yalnız «qəbul olundu» olan işi bitmiş sayır.</p>
+
+<h2>10. Müəllimin PDF-i</h2>
+<p>Müəllim bəzən ev tapşırığını PDF fayl kimi verir. Fayl dərsin ev tapşırığı xanasına yüklənir. Sistem səhifələrdəki sualları ayırır və şagirdin ev planına qoyur.</p>
+<p>Platformada həll oluna bilən sual platforma işi olur. «Dəftərə yaz» deyilən sual dəftər işi olur və şəkil gözləyir. Şagird sualları evdə, repetitorla, addım-addım işləyir. Bitənlər tapşırıqdan çıxır. Qalanlar «edilməyib» qalır və valideynə düşür.</p>
+
+<h2>11. Sabahkı dərsə hazırlıq</h2>
+<p>Sabahın cədvəlindəki hər dərs üçün sistem hazırlıq nəticəsi çıxarır. Nəticə üçdən biridir.</p>
+<table>
+  <thead><tr><th>Nəticə</th><th>Nə vaxt çıxır</th></tr></thead>
+  <tbody>
+    <tr><td>Hazırdır</td><td>Bu günün bağlı işi bitib və sabahkı mövzunun dayandığı bacarıq tutulub.</td></tr>
+    <tr><td>Qismən hazırdır</td><td>İşin bir hissəsi bitib. Qalan mövzu adı ilə yazılır.</td></tr>
+    <tr><td>Hazır deyil</td><td>Ev tapşırığı açıqdır və ya sabahkı mövzunun əsas bacarığı zəifdir. Çatışmayan hissə adı ilə yazılır.</td></tr>
+  </tbody>
+</table>
+<p>Valideyn və müəllim eyni kartda bunları görür: hansı dərslər var, hansı mövzular qalıb, hazırlıq nəticəsi nədir, ev tapşırığı edilib ya yox.</p>
+
+<h2>12. Repetitorun dərs qaydası</h2>
+<p>Xətt A və xətt B eyni qayda ilə işləyir. Şagird tapşırıqdan ayrı, öz sualını da verə bilir. Sual dərsə bağlıdır: şagirdin sinfi, fənni və dərsliyinin mövzusu. Dərsdən kənar söhbət bu səhifədə açılmır. Repetitor həmin sualı da hazır cavabla bağlamır. Üsulu ətraflı, addım-addım başa salır. Animasiyanın mühərriki 2-ci bölmədədir. Burada addımın gedişi durur.</p>
+<ol>
+  <li>İlk cavab hazır nəticə olmur. İlk addım və bir istiqamətverici sual olur. Addım mətnlə və ya animasiya ilə açıla bilər.</li>
+  <li>Şagird öz cəhdini yazır və ya deyir.</li>
+  <li>Düzgündürsə növbəti addım açılır.</li>
+  <li>Səhvdirsə və ya «başa düşmədim» deyirsə, bütün sual təkrarlanmır. Cari addım kiçik hissələrə bölünür. Hər hissədə bir hərəkət və bir sual olur. Hissə tutulandan sonra növbəti hissə açılır.</li>
+  <li>Şagird nəticəyə özü çatandan sonra üsul qısa şəkildə, bir səhnədə yığılır ki, yadda qalsın.</li>
+</ol>
+<p>Sinif dilin tavanını verir. Birinci siniflə on birinci sinfin cümləsi və səhnəsi eyni olmur. Qavrama tempi verir. Çox səhv olanda addım qısalır, yeni mövzu açılmır. Az səhv olanda növbəti pillə açılır.</p>
+
+<h2>13. Ümumi mövzular</h2>
+<p>Dərs lentinin yanında mövzu kitabxanası durur. Hər fənnin mövzuları ayrı-ayrıdır. Hər mövzuda izah, nümunə və ayrı suallar var.</p>
+<p>Şagird tapşırıqdan ayrı sual verə bilir. Sualı yazır, şəklini göndərir və ya səslə deyir. Sual onun dərsinə bağlıdır: keçilən mövzu, dərsliyin həmin fənni, sabahın dərsi və ya həmin fənnin imtahan mövzusu. Proqram sualı tanıyır və 12-ci bölmədəki qayda ilə ətraflı izah edir: bir addım, bir sual, lazım olanda görüntü, şagird özü nəticəyə çatandan sonra üsulun qısa yığımı. Ev tapşırığının statusu dəyişmir.</p>
+<p>İmtahana hazırlaşan şagird həmin fənnin imtahan mövzularını da açır. Bu xətt marağı və güclü tərəfi profilə yazır.</p>
+<p>Şagirdin əldə edə bilməyəcəyi dərslik və mövzu qalmır. Sinfinə və fənninə aid rəsmi material kartda açıqdır.</p>
+
+<h2>14. İmtahan materialı</h2>
+<p>Ayrı gizlədilmiş kurs yoxdur. Keçmiş illərin rəsmi buraxılış və qəbul sualları fənnə, mövzuya və ilə bağlanır. Mənbə TQDK-dır, indiki adıyla DİM.</p>
+<p>Şagird zəif mövzusunu bu sualların ətrafında möhkəmləndirir. Plan tövsiyə edəndə imtahan ili yaxındırsa bu material ev tapşırığından və sabahkı dərsdən sonra gəlir. Şagird özü də birbaşa imtahan mövzusunu aça bilər.</p>
+<p>Bank rəsmi dərc olunmuş suallardan yığılır. Hər sualın ili, imtahan növü və mövzusu yazılır.</p>
+
+<h2>15. Öyrənmə profili</h2>
+<p>Profil şagirdin işindən yığılır: hansı mövzuda ilişir, nəyi tez qavrayır, sərbəst hansı mövzunu seçir, nə qədər vaxtı var, harada «başa düşmədim» deyir, əl yazısında hansı hissə qaytarılır.</p>
+<p>Valideynə görünən hesabat bunlardır: bu gün nə planlandı, nə edildi, nə qaldı, sabahkı hazırlıq nəticəsi, güclü mövzu, zəif mövzu, maraq göstərdiyi mövzu. Müəllimə görünən hesabat sinfin eyni mənzərəsidir: kim tapşırığı bağladı, hansı mövzu təkrar istəyir, hansı yazı qəbul gözləyir.</p>
+<p>Bu, öyrənmə profilidir. Platforma «uşaq belə öyrənir» deyir. Klinik diaqnoz və psixoloji rəy həkim və psixoloqun işidir.</p>
+
+<h2>16. Qurulma mərhələləri</h2>
+<p>Təqdimat tam məhsulu danışır. Qurulma isə hazır bazadan başlayır və şablonu doldura-doldura gedir.</p>
+<table>
+  <thead><tr><th>Mərhələ</th><th>Nə işləyir</th></tr></thead>
+  <tbody>
+    <tr><td>0. İndiki test</td><td>1–4-cü sinif, şagird və müəllim paneli, ev tapşırığı köməkçisi, hazır oyunlar və canlı sinif oyunu. Köməkçi addım-addım izah edir. Əsasən riyaziyyat.</td></tr>
+    <tr><td>1. Kart və müəllim</td><td>FİN kartı, müəllimin öz iş masası, dərs lenti, PDF, bitmə statusları, sinifə görə ilk ekran qabığı.</td></tr>
+    <tr><td>2. Repetitor və görüntü</td><td>Dərslik animasiyası, hazır mühərrik, hissəli izah, virtual bələdçi, sınaq mühiti, mövzuya bağlı hazır oyunlar, üç dil, hazırlıq nəticəsi.</td></tr>
+    <tr><td>3. Yuxarı sinif</td><td>5–11 ekranı, qrup oyunları, KSQ xülasəsi, imtahan bankı, qalan görüntü mühərrikləri, öyrənmə profili.</td></tr>
+    <tr><td>4. Nazirlik</td><td>Rəsmi şagird bazası. FİN ilə məlumat gəlir. Rəsmi sahələr avtomatik yenilənir.</td></tr>
+  </tbody>
+</table>
+
+<h2>17. Əlavə iş qaydaları</h2>
+<p>Bu qaydalar 3-cü nüsxəyə əlavə olunub. Əvvəlki bölmələrlə bir sistemdir.</p>
+
+<h3>Animasiyanın vaxtı</h3>
+<p>Hər sualın izahı üçün ayrıca video yaradılmır. Yaradılma vaxtı dərsin içinə düşmür. Sıra belədir.</p>
+<ol>
+  <li>Bu mövzunun animasiyası dərslik bazasında varsa, o, addım açılan anda oynayır.</li>
+  <li>Bazada yoxdursa, hazır mühərrik bu tapşırığın ədədləri və sözləri ilə həmin anda doldurulur. İlk kadr addımla birgə görünür.</li>
+  <li>Səhnənin parametri sualın özü ilə yadda saxlanır. Eyni sualı növbəti şagird gözləmədən görür.</li>
+  <li>Nə dərslik animasiyası, nə də uyğun mühərrik varsa, izah mətn və səslə dərhal başlayır. Şəkil üçün gözləmə ekranı açılmır.</li>
+</ol>
+
+<h3>Dərslikdəki animasiyalar</h3>
+<p>Rəsmi dərslik və həmin dərsliyin animasiyaları bazada durur. Mövzu, səhifə və bacarıq animasiyaya bağlanır. Repetitor izaha başlayanda əvvəl bu bazaya baxır.</p>
+<p>Animasiya tapılsa, addım onun uyğun hissəsinə bağlanır. Virtual bələdçi həmin hissəni göstərir və bir sual verir. Dərslikdəki üsul dəyişdirilmir. Bazada animasiya yoxdursa, mühərrik eyni üsulu qısa səhnə ilə göstərir.</p>
+
+<h3>Hissəli izah</h3>
+<p>Uşaq başa düşməyəndə sual bütöv şəkildə yenidən oxunmur. Repetitor cari addımı hissələrə bölür.</p>
+<ol>
+  <li>Bir hissədə bir fikir və bir hərəkət olur.</li>
+  <li>Hissənin sonunda bir sual verilir.</li>
+  <li>Şagird həmin hissəni tutandan sonra növbəti hissə açılır.</li>
+  <li>Hissələr bitəndə üsul qısa xülasə ilə bir səhnədə yığılır.</li>
+</ol>
+<p>Kiçik sinifdə hissə daha qısa olur. Yuxarı sinifdə hissə bir qaydanı və bir nümunəni tutur. Yeni mövzu, açıq hissə qalanda açılmır.</p>
+
+<h3>KSQ xülasəsi</h3>
+<p>KSQ kiçik summativ qiymətləndirmədir. Qiymətləndirmə bitəndə platforma xülasə yazır. Xülasə şagirdə, valideynə və fənn müəlliminə görünür.</p>
+<p>Xülasədə bunlar durur: hansı mövzu yoxlanıb, hansı bacarıq tutulub, hansı bacarıq qalıb, növbəti təkrar hansı hissədən başlayır. Rəsmi balı müəllim yazır. Platforma balın yerinə öyrənmə xülasəsini qoyur. Qalan bacarıq gündəlik planın təkrar sırasına düşür.</p>
+
+<h3>Sınaq mühiti</h3>
+<p>Sandbox real şagird kartından ayrıdır. Müəllim və məktəb yeni dərsi, dərslik animasiyasını və süni intellekt izahını burada yoxlayır. Sınaq bitəndə məzmun əsl dərsə keçirilir.</p>
+<p>Şagird sınaq rejimində işləyəndə rəsmi ev tapşırığı bağlanmır və valideynə «edilməyib» bildirişi getmir. Sınağın nəticəsi öyrənmə profilinə «sınaq» kimi yazılır, KSQ xülasəsinə düşmür. Real FİN qeydi sınaq mühitində dəyişmir.</p>
+
+<h3>Sinifə görə ekran</h3>
+<p>Kart eynidir. Qabıq sinfə görə dəyişir.</p>
+<table>
+  <thead><tr><th>Sinif</th><th>Ekran</th></tr></thead>
+  <tbody>
+    <tr><td>1–2</td><td>Böyük düymə, az yazı, şəkil və səs. Virtual bələdçi ekranın əsasındadır. Valideyn eyni kartı aça bilir.</td></tr>
+    <tr><td>3–4</td><td>Şəkil qalır, qısa mətn əlavə olunur. Plan üç addımdan çox görünmür.</td></tr>
+    <tr><td>5–8</td><td>Fənn siyahısı, gündəlik plan və sərbəst mövzu yan-yana durur. Yazı oxumaq üçün yetər.</td></tr>
+    <tr><td>9–11</td><td>Ekran daha sıxdır. İmtahan materialı, KSQ xülasəsi və fənn dərinliyi açıq görünür.</td></tr>
+  </tbody>
+</table>
+<p>Dil seçimi hər qabıqda eyni yerdə qalır. Şagird sinfi dəyişəndə qabıq kartın yeni sinfinə keçir, köhnə işlər kartda qalır.</p>
+
+<h3>Telefon və kompüter</h3>
+<p>Eyni kart hər iki tərəfdə açılır. Ayrıca proqram yükləmək lazım deyil. Şagird, valideyn və müəllim brauzerdən girir. Düymə adları və növbəti səhifə dəyişmir.</p>
+<p>Kompüterdə menyu üstdə və ya solda durur. İzahda şəkil və sual yan-yanadır. Müəllimin siyahısı solda açıq qalır.</p>
+<p>Telefonda həmin səhifə alt-alta yığılır. Menyu altdadır. İzahda əvvəl şəkil, sonra sual gəlir. Dəftər şəkli telefonun kamerasından göndərilir. Müəllim masasında sol siyahı üst zolağa keçir, kartlar alt-alta durur. PDF yükləmək və yazını qəbul etmək hər iki tərəfdə var.</p>
+
+<h3>Hazır oyunlar</h3>
+<p>Sistemdə öyrədici oyunlar hazır durur. Hər oyun fənnə və mövzuya bağlıdır. İndiki testdəki cizgi oyunları və öyrədici oyunlar bu xəttin başlanğıcıdır.</p>
+<p>Şagird mövzunu işləyəndə həmin mövzunun oyunu təklif olunur. Oyun repetitorun yerini tutmur. Nəticə profilə yazılır: oyun bitib, hansı sual çətin olub. Oyun təkbaşına ev tapşırığını və KSQ-ni bağlamır.</p>
+
+<h3>Qrup oyunları</h3>
+<p>Müəllim öz iş masasında oyunu sinfə və ya kiçik qrupa açır. Şagird öz ekranından qoşulur. Eyni sual hamıda açılır, cavab hər şagirddə qalır.</p>
+<p>Oyun bitəndə sinfin ümumi mənzərəsi və hər şagirdin nəticəsi müəllimə görünür. Şagird yalnız öz nəticəsini görür. İndiki testdəki canlı dərs və oyun studiyası bu qaydanın başlanğıcıdır. Qrup oyunu da rəsmi tapşırığı təkbaşına bağlamır.</p>
+
+<h3>Virtual izah</h3>
+<p>Dərsin izahını ekranda virtual bələdçi aparır. O, animasiyanın üzərini göstərir, bir cümlə deyir və hissənin sualını verir. Ayrıca eynək və ya xüsusi cihaz lazım deyil.</p>
+<p>1–4-cü sinifdə bələdçi daha canlı və qısa danışır. 9–11-ci sinifdə səs sakitdir, yazılış və sxem öndə durur. Hissəli izahda bələdçi hər hissəni ayrı açır. Səsin dili şagirdin seçdiyi dildir.</p>
+
+<h3>Müəllim interfeysi</h3>
+<p>Müəllimin ekranı şagird qabığının böyüdülmüşü deyil. İş üçün yığcamdır: sinif, bu günün dərsi, ev tapşırığı, PDF, gözləyən yazılar, KSQ, oyun və sınaq bir menyudadır.</p>
+<p>Yazı ölçüsü və yol böyük sinif ekranından ayrıdır. Müəllim şagirdin kartına baxanda şagirdin gördüyü izahı aça bilir, amma işi öz ekranında görür.</p>
+
+<h3>Müəllimin öz sistemi</h3>
+<p>Hər müəllimin öz iş masası var. Orada yalnız dərs dediyi sinif və fənn durur. Müəllim keçdiyi mövzunu, ev tapşırığını, PDF-i, şagirdin fəaliyyətini, qrup oyununu və sınağı bu masadan aparır.</p>
+<p>Məlumat şagird kartının üzərində bir dəfə durur. Müəllim masası həmin kartı göstərir, ikinci nüsxə yaratmır. Sinif rəhbəri cədvəli və sinif siyahısını görür. Fənn müəllimi öz xanasını doldurur. Açıq yazını qəbul etmək və KSQ xülasəsinə baxmaq da bu masadadır.</p>
+
+<h2>18. Səhifələr və ekranlar</h2>
+<p>Bu bölmə komanda ilə səhifə-səhifə gəzmək üçündür. Görüntülər təxminidir. Rəng və şəkil sonra dəqiqləşir. Adlar təklifdir, komanda dəyişə bilər.</p>
+<p>Hər rolun öz qabığı var. Üst zolaqda EduClass, dil və çıxış durur. Şagird 1–4-cü sinifdə altdan böyük düymələrlə gedir. 5–11-ci sinifdə kompüterdə düymələr üstdə, telefonda altda durur. Valideyn və müəllim ayrı menyu görür. Aşağıdakı geniş şəkillər kompüter görüntüsüdür. Telefon görüntüsü onların ardınca gəlir.</p>
+
+<h3>Menyular</h3>
+<table>
+  <thead><tr><th>Qabıq</th><th>Düymələr</th></tr></thead>
+  <tbody>
+    <tr><td>Şagird, 1–4</td><td>Bu gün · Öyrən · Sual · Oyun</td></tr>
+    <tr><td>Şagird, 5–11</td><td>Bu gün · Dərslər · Suallar · İmtahanlar · Oyunlar · Mövzular</td></tr>
+    <tr><td>Valideyn</td><td>Uşaqlar · Bu gün · Edilməyənlər · Hazırlıq · KSQ</td></tr>
+    <tr><td>Müəllim</td><td>Masa · Siniflər · Dərslər · Yazılar · KSQ · Oyun · Sınaq</td></tr>
+  </tbody>
+</table>
+
+<h3>Girişdən kabinetə</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Dil</td><td>Azərbaycan, rus, ingilis. Seçim yadda qalır.</td><td>Giriş</td></tr>
+    <tr><td>Giriş</td><td>İlk ekranda üç seçim: Müəllim kimi, Şagird kimi, Valideyn kimi. Valideyn və müəllim öz istifadəçi adı və şifrəsi ilə girir. Şagird valideynin verdiyi ad və şifrə ilə girir.</td><td>Valideyn Uşaqlara, şagird Bu günə, müəllim Masaya. Hesab yoxdursa qeydiyyat.</td></tr>
+    <tr><td>Qeydiyyat</td><td>Valideyn: öz istifadəçi adı və şifrəsi, kimlik (ata, ana, nənə, baba, himayəçi, digər qohum), uşağın FİN-i, ləqəbi və şifrəsi. Valideynin FİN-i yoxdur. Müəllim: öz istifadəçi adı və şifrəsi, fənn, siniflər.</td><td>Valideyn Uşaqlara, müəllim Masaya düşür. Uşaq «Şagird kimi» ilə Bu günə girir.</td></tr>
+  </tbody>
+</table>
+
+<h3>Şagird səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Bu gün</td><td>Bu günün ev tapşırığı, sabahın dərsi, hazırlıq nəticəsi, bir zəif mövzu. 1–4-də virtual bələdçi salamlayır.</td><td>Tapşırıq, Dərs, Sual, Oyun.</td></tr>
+    <tr><td>Dərslər</td><td>Həftəlik cədvəl və fənlər. 1–4-də bu düymənin adı Öyrən-dir.</td><td>Dərs.</td></tr>
+    <tr><td>Dərs</td><td>Mövzu, dərslik hissəsi, müəllimin yazdığı tapşırıq, PDF.</td><td>Tapşırıq.</td></tr>
+    <tr><td>Tapşırıq</td><td>Status, başla, dəftər şəklini göndər. Platforma işi burada həll olunur.</td><td>İzah. Bitəndə Bu gün.</td></tr>
+    <tr><td>Suallar</td><td>Şagirdin öz sualı. Yaz, şəkil və ya səs. Sual dərsə bağlıdır: mövzu, dərslik, sabahın dərsi. Dərsdən kənar sual açılmır.</td><td>İzah. Eyni ətraflı addım-addım qayda. Ev tapşırığını bağlamır.</td></tr>
+    <tr><td>İzah</td><td>Virtual bələdçi, bir hissə, animasiya, cavab yeri, «başa düşmədim». Bütün sual təkrar açılmır.</td><td>Növbəti hissə. Hissələr bitəndə qısa xülasə və Bu gün.</td></tr>
+    <tr><td>İmtahanlar</td><td>KSQ, keçmiş rəsmi suallar, sınaq imtahanı. 1–4-də bu səhifə Öyrən içində kiçik kart olur.</td><td>İmtahan sualı.</td></tr>
+    <tr><td>İmtahan sualı</td><td>Eyni izah qaydası. Sonda KSQ xülasəsi və ya sınaq nəticəsi.</td><td>İmtahanlar. Sınaq rəsmi tapşırığı bağlamır.</td></tr>
+    <tr><td>Oyunlar</td><td>Mövzuya bağlı hazır oyunlar.</td><td>Oyun, sonra Bu gün. Ev tapşırığını təkbaşına bağlamır.</td></tr>
+    <tr><td>Qrup oyunu</td><td>Müəllim açıbsa sinif eyni oyuna qoşulur. Şagird öz nəticəsini görür.</td><td>Bu gün.</td></tr>
+    <tr><td>Mövzular</td><td>Sərbəst mövzu kitabxanası. 5–11 menyusunda durur. 1–4-də Öyrən içindədir.</td><td>Mövzu, oradan İzah. Ev tapşırığını silmir.</td></tr>
+  </tbody>
+</table>
+
+<h3>Valideyn səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Uşaqlar</td><td>Bağlı kartlar. Ana və ata eyni kartı görür.</td><td>Seçilən uşağın Bu günü.</td></tr>
+    <tr><td>Bu gün</td><td>Plan, edilməyənlər, sabahın hazırlıq nəticəsi.</td><td>Tapşırığa baxış. Valideyn uşağın yerinə həll etmir.</td></tr>
+    <tr><td>Edilməyənlər</td><td>Açıq qalan işlərin siyahısı və bildiriş.</td><td>Həmin tapşırığın statusu.</td></tr>
+    <tr><td>Hazırlıq</td><td>Sabahkı hər dərs: hazırdır, qismən hazırdır, hazır deyil.</td><td>Qalan mövzunun adı.</td></tr>
+    <tr><td>Təsdiq</td><td>1–4. Dəftər şəkli və «bu, uşağın öz yazısıdır».</td><td>Bu gün. Şəkilsiz təsdiq işi bağlamır.</td></tr>
+    <tr><td>KSQ</td><td>Nə yoxlanıb, nə tutulub, nə qalıb.</td><td>Təkrar mövzuya baxış.</td></tr>
+  </tbody>
+</table>
+
+<h3>Müəllim səhifələri</h3>
+<table>
+  <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
+  <tbody>
+    <tr><td>Masa</td><td>Bu günün dərsləri, gözləyən yazılar, açıq oyun, sınaq. Yalnız öz fənn və sinfi.</td><td>Dərs yaz, Yazılar, Oyun, Sınaq.</td></tr>
+    <tr><td>Siniflər</td><td>Dərs dediyi siniflər və şagird kartları.</td><td>Şagirdin Bu gününə baxış.</td></tr>
+    <tr><td>Dərslər</td><td>Keçilən mövzu, tapşırıq, son tarix, PDF yüklə.</td><td>Masa. Suallar şagirdin ev planına düşür.</td></tr>
+    <tr><td>Yazılar</td><td>İnşa və ifadənin şəkli. Qəbul et və ya qaytar.</td><td>Masa. Qaytarılan iş yenidən edilməmiş sayılır.</td></tr>
+    <tr><td>KSQ</td><td>Sinfin xülasəsi. Rəsmi bal burada yazılır.</td><td>Şagird kartı.</td></tr>
+    <tr><td>Oyun</td><td>Hazır oyunu sinfə və ya qrupa aç.</td><td>Qrup oyunu. Bitəndə sinfin nəticəsi.</td></tr>
+    <tr><td>Sınaq</td><td>Real kartdan ayrı dərs, animasiya və izah yoxlaması.</td><td>Dərsə keçir və ya sınaqda saxla. FİN qeydi dəyişmir.</td></tr>
+  </tbody>
+</table>
+
+<h3>Ekranların şəkli</h3>
+<p>Hər şəkil həmin səhifənin görüş görüntüsüdür. Söz şəklin altındadır. Eyni slaydlar ayrıca bələdçidə də durur: EduClass-ekran-beledcisi. Komanda adı və düzülüşü bu görüntünün üstündə dəyişə bilər.</p>
+<figure class="shot"><img src="ekranlar/01-giris.png" alt="Giriş"><figcaption><b>Giriş.</b> Dil, FİN, Daxil ol, Qeydiyyat. Kart varsa Bu gün, Uşaqlar və ya Masa açılır.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/02-qeydiyyat.png" alt="Qeydiyyat"><figcaption><b>Qeydiyyat.</b> Şagird, valideyn, müəllim. Kartı aç eyni FİN-də ikinci kart yaratmır.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/03-bugun-kicik.png" alt="Bu gün 1-4"><figcaption><b>Bu gün, 1–4.</b> Bələdçi salamlayır. Altda Bu gün, Öyrən, Sual, Oyun.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/04-bugun.png" alt="Bu gün 5-11"><figcaption><b>Bu gün, 5–11.</b> Ev, sabahın dərsi, zəif mövzu. Düymələr üstdədir.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/05-dersler.png" alt="Dərslər"><figcaption><b>Dərslər.</b> Həftəlik cədvəl və sabahın hazırlığı. Dərsə bax tapşırığı açır.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/06-suallar.png" alt="Suallar"><figcaption><b>Suallar.</b> Şagirdin öz sualı, dərsə bağlı. Yaz, şəkil və ya səs. İzah ətraflıdır, hazır cavabı açmır.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/07-izah.png" alt="İzah"><figcaption><b>İzah.</b> Bir hissə, bir sual. Yoxla irəli gedir. Başa düşmədim həmin hissəni kiçildir.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/08-imtahan.png" alt="İmtahanlar"><figcaption><b>İmtahanlar.</b> KSQ, keçmiş rəsmi suallar, sınaq. Sınaq rəsmi işi bağlamır.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/09-oyun.png" alt="Oyunlar"><figcaption><b>Oyunlar.</b> Mövzuya bağlı hazır oyun və müəllimin açdığı qrup oyunu.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/10-valideyn.png" alt="Valideyn"><figcaption><b>Valideyn.</b> Açıq iş və sabahın nəticəsi. Yazını təsdiqlə uşağın yerinə həll etmir.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/11-muellim.png" alt="Müəllim masası"><figcaption><b>Müəllim masası.</b> Yalnız öz sinfi və fənni. Dərs, yazı və qrup oyunu.</figcaption></figure>
+<figure class="shot"><img src="ekranlar/12-sinaq.png" alt="Sınaq"><figcaption><b>Sınaq.</b> Real kart deyil. Dərsə keçir və ya sınaqda saxla. FİN qeydi dəyişmir.</figcaption></figure>
+
+<h3>Telefonda eyni səhifə</h3>
+<p>Düymə adları kompüterdəki ilə eynidir. Səhifə daralır və alt-alta yığılır.</p>
+<div class="pair">
+  <figure class="shot"><img src="ekranlar/p-giris.png" alt="Telefonda giriş"><figcaption><b>Giriş.</b> Dil, FİN, Daxil ol. Barmaqla rahat düymə.</figcaption></figure>
+  <figure class="shot"><img src="ekranlar/p-bugun.png" alt="Telefonda bu gün"><figcaption><b>Bu gün.</b> Kartlar alt-alta. Menyu ekranın altında.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure class="shot"><img src="ekranlar/p-izah.png" alt="Telefonda izah"><figcaption><b>İzah.</b> Əvvəl şəkil, sonra sual. Yoxla və Başa düşmədim yan-yana qalır.</figcaption></figure>
+  <figure class="shot"><img src="ekranlar/p-muellim.png" alt="Telefonda müəllim"><figcaption><b>Müəllim.</b> Sol siyahı üstə keçir. PDF və yazı qəbulu burada da var.</figcaption></figure>
+</div>
+
+<h2>19. Komandanın müzakirəsinə qalanlar</h2>
+<p>Qayda və səhifə xəritəsi bu sənəddə təklif olunub. Aşağıdakılar növbəti müzakirədə dəqiqləşir.</p>
+<ul>
+  <li>Menyu adları bu nüsxədəki təklifdir. Komanda adı dəyişə bilər.</li>
+  <li>Valideyn bildirişi platformanın içində qalır, yoxsa e-poçt və SMS də gedir.</li>
+  <li>5–11-ci sinifdə inşa və ifadəni müəllimin qəbul etməsi bu sənəddəki qaydadır. Komanda bunu yumşaltmaq istəyə bilər.</li>
+  <li>Birinci görüntü mühərrikləri bu sənəddə bağlanıb: sayğac, ədəd oxu, onluq, kəsr, cümlə qurucusu, proses addımları. Komanda sıranı dəyişə bilər.</li>
+  <li>Test məktəbində sinfi kim açır. Bu sənəddə sinif rəhbəri və ya məktəb inzibatçısı açır, fənn müəllimi ora qoşulur.</li>
+</ul>
+<div class="note">
+  Bu, 5-ci müzakirə nüsxəsidir. Ekran şəkilləri görüş görüntüsüdür. Komandanın əlavəsi və dəyişikliyi növbəti nüsxəyə yazılır. Proqramın qurulması bu qayda qəbul olunduqdan sonra başlayır.
+</div>
+
+</body>
+</html>
