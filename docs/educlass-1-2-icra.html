@@ -75,7 +75,7 @@
 <h2>2. Qurma sırası</h2>
 <ol>
   <li>Üç giriş: müəllim, ailə, şagird. Şagirdin öz qeydiyyatı yoxdur.</li>
-  <li>Ailə qeydiyyatı: kimlik, uşaq, ləqəb, istifadəçi adı, şifrə, ailə kodu.</li>
+  <li>Ailə qeydiyyatı: böyüyün kimliyi, uşağın FİN-i, ləqəb, istifadəçi adı, şifrə, ailə kodu. Böyüyün öz FİN-i yazılmır.</li>
   <li>İkinci böyük həmin koda bağlanır. Yeni uşaq kartı açmır.</li>
   <li>Müəllim qeydiyyatı: bir və ya bir neçə sinif. Girişdən sonra sinif seçir.</li>
   <li>Şagird girişi və Bu gün səhifəsi.</li>
@@ -106,12 +106,13 @@
   <li>Digər qohum</li>
 </ul>
 <p>Valideyni olmayan uşaq da eyni səhifədən düşür. Onu yaradan şəxs «Himayəçi» seçir. Uşağın kartında «yetim» yazılmır. Kimlik böyüyün üstündə durur, uşağın üstündə yox.</p>
-<p>Uşaq yaradılanda bunlar yazılır: ad, sinif (bu nümunədə 1 və ya 2), ləqəb, istifadəçi adı, şifrə. Ləqəb ekranda görünür, əyləncəlidir. İstifadəçi adı giriş üçündür. İkisi eyni ola bilər. Şifrəni böyük qoyur və uşağa verir.</p>
+<p>Uşaq yaradılanda FİN mütləqdir. Bu, kartın açarıdır. Nazirliyin sistemi sonra sorğunu bu nömrə ilə çəkəcək, ona görə nömrə indi yazılır, təsdiqdən sonraya saxlanmır. Yanında ad, sinif (bu nümunədə 1 və ya 2), ləqəb, istifadəçi adı və şifrə durur. Ləqəb ekranda görünür. İstifadəçi adı və şifrə gündəlik giriş üçündür. Uşaq hər gün FİN yazmır. Şifrəni böyük qoyur və uşağa verir.</p>
+<p>FİN 7 simvoldur. Sahə boş keçmir, forma uyğun gəlmirsə kart açılmır. Ekranda tam nömrə ailənin qeydiyyat anında görünür. Sonra maskalanır. Müəllim uşağı ad və siniflə görür. Böyüyün qeydiyyatında FİN sahəsi yoxdur. Lazım olsa, o sahə sonra əlavə olunur.</p>
 
 <h3>Qarışmasın deyə</h3>
-<p>Bir uşaq, bir kart. Kartı ilk yaradan böyük bir ailə kodu alır. Ana, ata, nənə və ya himayəçi sonra gələndə uşağı yenidən yaratmır. «Uşağı bağla» düyməsinə ailə kodunu yazır və öz kimliyini seçir. Eyni karta taxılır.</p>
-<p>Ləqəb və ad eyni ola bilər, kart açarı onlar deyil. Kod olmadan eyni adla ikinci kart açılırsa, sistem onları özü birləşdirmir. İkinci kart «təsdiq gözlənilir» işarəsi daşıyır. Təqdimatdan sonra, icazə veriləndə Elm və Təhsil Nazirliyinin sistemi ilə yoxlanış gəlir və təkrar kartlar ayrılır. O günə qədər təqdimatda kod yolunu göstərirsən: iki böyük, bir uşaq.</p>
-<p>Nazirlik qoşulanadək FİN və UTİS bu nümunənin giriş açarı deyil. Şagird istifadəçi adı və şifrə ilə girir. Rəsmi yoxlama təsdiqdən sonraya qalır.</p>
+<p>Bir uşaq, bir kart. Kartın açarı FİN-dir. Eyni FİN ikinci kart açmır. Sistem «bu şagird artıq yazılıb» deyir.</p>
+<p>Kartı ilk yaradan böyük bir ailə kodu alır. Ana, ata, nənə və ya himayəçi sonra gələndə uşağı yenidən yaratmır. FİN-i yazır, ailə kodunu yazır və öz kimliyini seçir. Kod düz gələndə eyni karta taxılır. FİN-i tək bilmək kartı açmır, çünki nömrə həssasdır. Kod olmadan bağlama getmir.</p>
+<p>Ad və ləqəb eyni ola bilər, onlar açar deyil. FİN səhv yazılıbsa, nazirlik qoşulanadək kart «yoxlama gözlənilir» işarəsi daşıyır. Qoşulandan sonra sorğu FİN ilə gedəcək və rəsmi siyahı kartın üstünə düşəcək.</p>
 
 <h2>5. Müəllim və sinif seçimi</h2>
 <p>Müəllim ayrı qeydiyyatdandır. Adını, fənnini və dərs dediyi sinifləri yazır. Bir neçə sinfi ola bilər. Məsələn, 1-ci sinif riyaziyyat və 2-ci sinif Azərbaycan dili eyni müəllimdə ola bilər, ayrı müəllimdə də.</p>
@@ -156,8 +157,8 @@
 
 <h2>9. Təqdimatda nə göstərilir</h2>
 <ol>
-  <li>Ailə qeydiyyatı. Kimlik: məsələn ana. Uşaq: 1-ci sinif, ləqəb, istifadəçi adı, şifrə. Ailə kodu görünür.</li>
-  <li>İkinci böyük, məsələn nənə və ya himayəçi, kodla həmin uşağa bağlanır. İkinci kart açılmır.</li>
+  <li>Ailə qeydiyyatı. Kimlik: məsələn ana. Böyüyün FİN-i yoxdur. Uşaq: FİN, 1-ci sinif, ləqəb, istifadəçi adı, şifrə. Ailə kodu görünür.</li>
+  <li>İkinci böyük, məsələn nənə və ya himayəçi, eyni FİN və ailə kodu ilə həmin uşağa bağlanır. İkinci kart açılmır.</li>
   <li>Uşaq öz adı və şifrəsi ilə girir. Bu günün riyaziyyatı açılır. Cavab hazır gəlmir. Bir addım, bir sual.</li>
   <li>Dərslik səhifəsi e-derslik keçidindən açılır. Zalda şəbəkə zəifdirsə, saxladığın nümunə səhifə açılır.</li>
   <li>2-ci sinif Azərbaycan dili eyni yolla, qısa mətnlə.</li>
@@ -166,7 +167,7 @@
 </ol>
 
 <h2>10. Təsdiqdən sonra</h2>
-<p>Təqdimat qəbul olunandan sonra şablon qalan sinif və fənlərə doldurulur. O vaxt nazirlik əlaqəsi gəlir: uşaq kartı rəsmi siyahı ilə yoxlanılır, təkrar kartlar ayrılır, məktəb və sinif əl ilə qalan sahədən rəsmi sahəyə keçir. Giriş qaydası dəyişmir. Uşağı yenə də böyük yaradır, uşaq öz şifrəsi ilə girir.</p>
+<p>Təqdimat qəbul olunandan sonra şablon qalan sinif və fənlərə doldurulur. O vaxt nazirlik əlaqəsi gəlir: sorğu uşağın FİN-i ilə çəkilir, rəsmi siyahı kartın üstünə düşür, məktəb və sinif əl ilə qalan sahədən rəsmi sahəyə keçir. Giriş qaydası dəyişmir. Uşağı yenə də böyük yaradır, FİN kartın açarı qalır, uşaq öz istifadəçi adı və şifrəsi ilə girir. Böyüyün FİN-i lazım olsa, həmin vaxt əlavə olunur.</p>
 
 </body>
 </html>

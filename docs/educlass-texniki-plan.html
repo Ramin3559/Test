@@ -386,7 +386,7 @@
 <p>Dövlət səviyyəsində ömürlük açar FİN-dir. Uşağın şəxsiyyət vəsiqəsində və doğum şəhadətnaməsində durur. Məktəb dəyişəndə FİN dəyişmir.</p>
 <p>Məktəbin dəftərindəki şəxsi iş nömrəsi məktəbə məxsusdur. Uşaq başqa məktəbə keçəndə dəyişə bilər. Sistem açarı olmur.</p>
 <p>Kartın üstündə bunlar durur: FİN, ad, soyad, məktəb, tədris ili, sinif qrupu, fənlər və hər fənnin müəllimi, bağlı valideynlər, şagird girişi, dərs lenti, tapşırıq statusları, hazırlıq nəticələri, öyrənmə profili.</p>
-<p>Eyni sinifdə eyni adlı iki uşaq ola bilər. Kartlar adla birləşmir. Birləşmə açarı FİN-dir. FİN daxil edilmədən eyni ad yazılsa, sistem ikinci kart açmır və mövcud kartı göstərir.</p>
+<p>Eyni sinifdə eyni adlı iki uşaq ola bilər. Kartlar adla birləşmir. Birləşmə açarı FİN-dir. Uşaq kartı FİN yazılmadan açılmır. Eyni FİN ikinci kart açmır. Böyüyün öz FİN-i hələ yığılmır. Lazım olsa, o sahə nazirlik əlaqəsinə yaxın əlavə olunur.</p>
 
 <h3>Test mərhələsi</h3>
 <ol>
@@ -400,7 +400,7 @@
 
 <h3>Qeydiyyatın iki qapısı</h3>
 <p>Müəllim əvvəl gələrsə, fənnini və sinfini yazır. Həmin sinifdə kartı olan şagirdlər fənnə avtomatik taxılır. Kartı olmayan uşağı müəllim FİN ilə əlavə edir. Valideyn sonra həmin FİN ilə öz hesabını karta bağlayır.</p>
-<p>Valideyn əvvəl gələrsə, uşağın FİN-i ilə kartı açır. Müəllim sinfə həmin FİN-i əlavə edəndə yeni kart yaranmır.</p>
+<p>Valideyn əvvəl gələrsə, uşağın FİN-i ilə kartı açır, ləqəb, istifadəçi adı və şifrə qoyur. Uşaq özü qeydiyyatdan keçmir. Gündəlik giriş istifadəçi adı və şifrədir. FİN kartın açarıdır, uşaq onu hər gün yazmır. Müəllim sinfə həmin FİN-i əlavə edəndə yeni kart yaranmır. İkinci böyük eyni FİN-i və ailə kodunu yazanda mövcud karta bağlanır.</p>
 
 <h2>6. Sistem işi necə görür</h2>
 <p>Bir repetitor mühərriki var. İki giriş var. Məzmun boş olsa da qayda eynidir.</p>
@@ -624,8 +624,8 @@
   <thead><tr><th>Səhifə</th><th>Üzərində nə var</th><th>Növbəti</th></tr></thead>
   <tbody>
     <tr><td>Dil</td><td>Azərbaycan, rus, ingilis. Seçim yadda qalır.</td><td>Giriş</td></tr>
-    <tr><td>Giriş</td><td>FİN, daxil ol, qeydiyyat düyməsi.</td><td>Kart varsa Bu gün, Uşaqlar və ya Masa. Yoxdursa Qeydiyyat.</td></tr>
-    <tr><td>Qeydiyyat</td><td>Üç yol: Şagird, Valideyn, Müəllim. Şagird: FİN, ad, soyad, məktəb, sinif. Valideyn: öz adı və uşağın FİN-i. Müəllim: ad, məktəb, fənn, siniflər.</td><td>Şagird Bu günə, valideyn Uşaqlara, müəllim Masaya düşür.</td></tr>
+    <tr><td>Giriş</td><td>Üç qapı: Müəllim, Ailə, Şagird. Şagird istifadəçi adı və şifrə yazır. Qeydiyyat düyməsi yalnız ailə və müəllimdədir.</td><td>Kart varsa Bu gün, Uşaqlar və ya Masa. Ailə və müəllimin kartı yoxdursa Qeydiyyat.</td></tr>
+    <tr><td>Qeydiyyat</td><td>Ailə: kimlik (ata, ana, nənə, baba, himayəçi, digər qohum) və uşağın FİN-i, ləqəbi, istifadəçi adı, şifrəsi. Böyüyün FİN-i yoxdur. Müəllim: ad, fənn, siniflər.</td><td>Ailə Uşaqlara, müəllim Masaya düşür. Uşaq öz şifrəsi ilə Bu günə girir.</td></tr>
   </tbody>
 </table>
 
